@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Práctica de Multiplicaciones - PRACTIMULTIS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <title>PRACTIMULTIS — Multiplicaciones y Divisiones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         /* ===========================
            VARIABLES DE DISEÑO BASE
            =========================== */
         :root {
             --primary: #6c5ce7;
+            --primary-dark: #4d3db0;
             --secondary: #fab1a0;
+            --secondary-dark: #e17055;
             --accent: #00cec9;
+            --accent-dark: #00b894;
             --bg: #fdfbf7;
             --text: #2d3436;
             --correct: #00b894;
@@ -20,6 +23,8 @@
             --correct-bg: #d4f7ee;
             --wrong-bg: #ffe5e4;
             --table-header-bg: #6c5ce7;
+            --soft-surface: #f9f9ff;
+            --soft-border: #e6e0ff;
         }
 
         /* ===========================
@@ -42,27 +47,117 @@
         /* Contenedor blanco genérico */
         .container {
             background: white;
-            padding: 30px;
+            padding: 28px 26px;
             border-radius: 30px;
-            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.09);
             max-width: 600px;
             width: 100%;
             text-align: center;
             border: 4px solid var(--secondary);
+            position: relative;
         }
 
         h1 {
             font-family: 'Fredoka One', cursive;
             color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 14px;
+            font-size: 1.65rem;
+        }
+
+        /* ===========================
+           BIENVENIDA E INSTRUCCIONES
+           =========================== */
+        .welcome-box {
+            background: linear-gradient(135deg, #f8f6ff, #fff9f5);
+            border: 2px dashed var(--secondary);
+            border-radius: 18px;
+            padding: 14px 16px;
             margin-bottom: 20px;
-            font-size: 1.6rem;
+            text-align: left;
+            font-size: 0.94rem;
+            line-height: 1.55;
+            color: #4a4a4a;
+        }
+
+        .welcome-box p {
+            margin: 0 0 8px 0;
+        }
+
+        .welcome-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .welcome-tip {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 9px 12px;
+            margin-top: 8px;
+            border: 1px solid #f0e6e0;
+        }
+
+        .welcome-tip span:first-child {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            line-height: 1.3;
+        }
+
+        /* ===========================
+           PESTAÑAS HOMOGÉNEAS DE MODO
+           =========================== */
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f4f2ff;
+            padding: 6px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            border: 2px solid var(--soft-border);
+        }
+
+        .mode-tab {
+            background: transparent;
+            color: var(--primary);
+            box-shadow: none;
+            padding: 12px 10px;
+            border-radius: 15px;
+            font-size: 1.02rem;
+            margin: 0;
+            transition: background-color 0.2s, color 0.2s, transform 0.15s;
+        }
+
+        .mode-tab:hover {
+            background: rgba(108, 92, 231, 0.08);
+            filter: none;
+        }
+
+        .mode-tab:active {
+            transform: scale(0.98);
+            box-shadow: none;
+        }
+
+        .mode-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 3px 0 var(--primary-dark);
+        }
+
+        .mode-subtitle {
+            font-size: 0.94rem;
+            color: #555;
+            margin: 0 0 16px 0;
+            line-height: 1.45;
         }
 
         /* ===========================
            PANTALLA DE CONFIGURACIÓN
            =========================== */
         .setup-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             text-align: left;
             background: #f9f9f9;
             padding: 15px;
@@ -76,16 +171,18 @@
             padding: 12px;
             border-radius: 12px;
             border: 2px solid var(--primary);
-            font-size: 1.1rem;
+            font-size: 1.02rem;
             font-family: 'Quicksand', sans-serif;
+            background-color: #fff;
+            color: var(--text);
+            cursor: pointer;
         }
 
         /* ===========================
            SECCIÓN "PRACTICA LAS TABLAS"
-           (en pantalla de inicio)
            =========================== */
         .tabla-section {
-            margin-top: 25px;
+            margin-top: 24px;
             background: linear-gradient(135deg, #f0ecff, #e8f8f8);
             border-radius: 20px;
             padding: 20px;
@@ -96,6 +193,7 @@
             font-family: 'Fredoka One', cursive;
             color: var(--primary);
             font-size: 1.3rem;
+            margin-top: 0;
             margin-bottom: 8px;
         }
 
@@ -106,30 +204,59 @@
         }
 
         /* ===========================
+           PIE DE MENÚ Y BOTÓN ABOUT
+           =========================== */
+        .about-footer {
+            margin-top: 22px;
+            padding-top: 14px;
+            border-top: 2px dashed #f1e9e4;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-about {
+            background-color: #ffeaa7;
+            color: var(--primary);
+            box-shadow: 0 3px 0 #fdcb6e;
+            font-size: 0.88rem;
+            padding: 8px 18px;
+            border-radius: 16px;
+            margin: 0;
+        }
+        .btn-about:active { transform: translateY(2px); box-shadow: 0 1px 0 #fdcb6e; }
+
+        /* ===========================
            BOTONES GENERALES
            =========================== */
         button {
             background-color: var(--accent);
             color: white;
             border: none;
-            padding: 15px 25px;
+            padding: 14px 24px;
             border-radius: 20px;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             font-weight: 600;
             cursor: pointer;
             font-family: 'Fredoka One', cursive;
-            box-shadow: 0 4px 0 #00b894;
+            box-shadow: 0 4px 0 var(--accent-dark);
             margin: 5px;
-            transition: 0.2s;
+            transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
         }
-        button:active { transform: translateY(3px); box-shadow: 0 1px 0 #00b894; }
+        button:hover  { filter: brightness(1.03); }
+        button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-dark); }
 
-        .btn-hint    { background-color: var(--secondary); box-shadow: 0 4px 0 #e17055; }
+        .btn-hint          { background-color: var(--secondary); box-shadow: 0 4px 0 var(--secondary-dark); }
+        .btn-hint:active   { box-shadow: 0 1px 0 var(--secondary-dark); }
         .btn-back-settings { background-color: #b2bec3; box-shadow: 0 4px 0 #636e72; font-size: 0.9rem; padding: 10px 15px; }
-        .btn-tabla   { background-color: var(--primary); box-shadow: 0 4px 0 #4d3db0; }
-        .btn-volver  { background-color: #b2bec3; box-shadow: 0 4px 0 #636e72; }
-        .btn-reset-tabla { background-color: #e17055; box-shadow: 0 4px 0 #c0392b; font-size: 0.9rem; padding: 10px 20px; }
-        .btn-print   { background-color: #0984e3; box-shadow: 0 4px 0 #0652a5; }
+        .btn-back-settings:active { box-shadow: 0 1px 0 #636e72; }
+        .btn-tabla         { background-color: var(--primary); box-shadow: 0 4px 0 var(--primary-dark); }
+        .btn-tabla:active  { box-shadow: 0 1px 0 var(--primary-dark); }
+        .btn-volver        { background-color: #b2bec3; box-shadow: 0 4px 0 #636e72; }
+        .btn-volver:active { box-shadow: 0 1px 0 #636e72; }
+        .btn-reset-tabla   { background-color: #e17055; box-shadow: 0 4px 0 #c0392b; font-size: 0.9rem; padding: 10px 20px; }
+        .btn-reset-tabla:active { box-shadow: 0 1px 0 #c0392b; }
+        .btn-print         { background-color: #0984e3; box-shadow: 0 4px 0 #0652a5; }
+        .btn-print:active  { box-shadow: 0 1px 0 #0652a5; }
 
         /* ===========================
            BARRA DE PROGRESO
@@ -137,30 +264,72 @@
         .progress-container { width: 100%; background-color: #eee; border-radius: 10px; margin-bottom: 15px; height: 18px; overflow: hidden; }
         .progress-bar { height: 100%; background-color: var(--accent); width: 0%; transition: width 0.3s ease; }
 
+        .practice-mode-badge {
+            display: inline-block;
+            background: #f0ecff;
+            color: var(--primary);
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.92rem;
+            padding: 5px 14px;
+            border-radius: 14px;
+            margin-bottom: 8px;
+        }
+
+        /* ===========================
+           HISTORIA PRÁCTICA (AMBOS MODOS)
+           =========================== */
+        .story-bubble {
+            background: linear-gradient(135deg, #fff9e6, #f0ecff);
+            border: 2px dashed var(--secondary);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin: 10px 0 18px 0;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #444;
+            text-align: center;
+        }
+        .story-bubble .story-emoji {
+            font-size: 1.65rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
         /* ===========================
            EJERCICIO DE MULTIPLICACIÓN
            =========================== */
         .multiplication-vertical {
             font-family: 'Fredoka One', cursive;
-            font-size: 3.5rem;
+            font-size: 3.3rem;
             display: flex;
             flex-direction: column;
             align-items: flex-end;
             line-height: 1.1;
-            margin: 20px auto;
+            margin: 14px auto 18px auto;
             width: fit-content;
+            background: #fdfcff;
+            padding: 16px 28px;
+            border-radius: 22px;
+            border: 3px solid var(--soft-border);
+            box-shadow: 0 6px 14px rgba(108, 92, 231, 0.08);
         }
-        .line { width: 100%; height: 5px; background: var(--text); margin: 8px 0; }
+        .line { width: 100%; height: 5px; background: var(--text); margin: 8px 0 2px 0; border-radius: 4px; }
 
         input[type="number"] {
-            width: 80%;
-            padding: 15px;
-            font-size: 2.2rem;
+            width: 82%;
+            padding: 14px;
+            font-size: 2rem;
             text-align: center;
             border: 4px solid var(--primary);
             border-radius: 15px;
             font-family: 'Fredoka One', cursive;
             outline: none;
+            color: var(--text);
+            background: #fff;
+        }
+        input[type="number"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(0, 206, 201, 0.18);
         }
 
         /* Ocultar flechas de inputs numéricos */
@@ -169,17 +338,113 @@
         input[type=number] { -moz-appearance: textfield; }
 
         /* ===========================
-           CAJA DE PISTAS (EJERCICIOS)
+           EJERCICIO DE DIVISIÓN
            =========================== */
-        .hint-text {
-            margin-top: 15px;
-            padding: 15px;
-            background: #fffef0;
-            border-radius: 15px;
-            display: none;
-            border: 3px dashed var(--secondary);
-            line-height: 1.6;
+        .division-box-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 12px auto 18px auto;
+        }
+
+        .division-galera {
+            display: inline-grid;
+            grid-template-columns: auto auto;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.7rem;
+            line-height: 1.15;
+            background: #fdfcff;
+            padding: 16px 24px;
+            border-radius: 22px;
+            border: 3px solid var(--soft-border);
+            box-shadow: 0 6px 14px rgba(108, 92, 231, 0.08);
+        }
+
+        .div-dividendo {
+            padding: 4px 18px 4px 8px;
+            text-align: right;
+            color: var(--text);
+        }
+
+        .div-divisor {
+            padding: 4px 10px 6px 16px;
+            border-left: 5px solid var(--text);
+            border-bottom: 5px solid var(--text);
             text-align: left;
+            color: var(--primary);
+        }
+
+        .div-residuo-slot {
+            padding: 6px 18px 2px 8px;
+            text-align: right;
+            font-size: 1.02rem;
+            color: #888;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            align-self: center;
+        }
+
+        .div-cociente-slot {
+            padding: 6px 10px 2px 16px;
+            text-align: left;
+            color: var(--correct);
+            font-size: 2rem;
+            min-height: 44px;
+        }
+
+        .division-inline-note {
+            margin-top: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #636e72;
+            background: #f5f6fa;
+            padding: 5px 14px;
+            border-radius: 12px;
+        }
+
+        /* Tarjetas de entrada (homogéneas para ambos modos) */
+        .answer-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 12px;
+            align-items: center;
+        }
+
+        .answer-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--soft-surface);
+            border: 2px solid var(--soft-border);
+            border-radius: 18px;
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        .answer-card label {
+            margin-bottom: 8px;
+            font-size: 0.96rem;
+            color: var(--primary);
+        }
+
+        .answer-card input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.9rem;
+        }
+
+        .answer-card.residuo-card {
+            background: #fffaf6;
+            border-color: #fde0d7;
+        }
+
+        .answer-card.residuo-card label {
+            color: #d35400;
+        }
+
+        .answer-card.residuo-card input[type="number"] {
+            border-color: var(--secondary);
+            font-size: 1.6rem;
         }
 
         /* ===========================
@@ -195,13 +460,24 @@
         }
         .result-correct { border-left-color: var(--correct); }
         .result-wrong   { border-left-color: var(--wrong); }
-        .explanation    { background: #fff; padding: 15px; border-radius: 10px; margin-top: 10px; font-size: 0.95rem; border: 1px solid #ddd; }
+        .explanation    { background: #fff; padding: 15px; border-radius: 12px; margin-top: 10px; font-size: 0.95rem; border: 1px solid #ddd; line-height: 1.6; }
+        .comprobacion-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: #eefbf7;
+            border: 2px dashed var(--correct);
+            border-radius: 12px;
+            font-weight: 700;
+            color: #007f66;
+            font-size: 0.92rem;
+        }
 
         /* ===========================
            UTILIDADES
            =========================== */
-        .hidden { display: none; }
-        .nav-buttons { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .hidden { display: none !important; }
+        .nav-buttons { display: flex; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
 
         /* ===========================
            PANTALLA TABLA 10×10
@@ -210,7 +486,7 @@
             background: white;
             padding: 25px 15px;
             border-radius: 30px;
-            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.09);
             max-width: 720px;
             width: 100%;
             text-align: center;
@@ -221,12 +497,10 @@
 
         .tabla-instruccion { font-size: 0.9rem; color: #666; margin-bottom: 15px; }
 
-        /* Barra de progreso de la tabla */
         .tabla-score { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--primary); margin-bottom: 10px; }
         .tabla-barra-wrap { width: 100%; background: #eee; border-radius: 10px; height: 14px; overflow: hidden; margin-bottom: 15px; }
         .tabla-barra { height: 100%; background: var(--correct); width: 0%; transition: width 0.3s ease; border-radius: 10px; }
 
-        /* Botones de acción encima de la tabla */
         .tabla-acciones {
             display: flex;
             flex-wrap: wrap;
@@ -235,13 +509,10 @@
             margin-bottom: 15px;
         }
 
-        /* Scroll horizontal en móvil */
         .tabla-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-        /* Tabla 10×10 */
         #tabla-multiplicar { border-collapse: collapse; margin: 0 auto 20px auto; min-width: 480px; }
 
-        /* Encabezados */
         #tabla-multiplicar th {
             background-color: var(--table-header-bg);
             color: white;
@@ -254,13 +525,11 @@
             border: 2px solid #fff;
         }
 
-        /* Celda esquina */
         #tabla-multiplicar th.corner {
             background: linear-gradient(135deg, var(--primary) 50%, var(--accent) 50%);
             font-size: 1.3rem;
         }
 
-        /* Celdas de datos */
         #tabla-multiplicar td { width: 46px; height: 46px; padding: 2px; border: 2px solid #e0e0e0; }
 
         #tabla-multiplicar td input {
@@ -269,12 +538,13 @@
             font-family: 'Fredoka One', cursive; font-size: 1rem;
             background: transparent; outline: none; cursor: text;
             padding: 0; min-width: 0; color: var(--text);
+            border-radius: 0;
         }
+        #tabla-multiplicar td input:focus { box-shadow: none; }
         #tabla-multiplicar td input::-webkit-inner-spin-button,
         #tabla-multiplicar td input::-webkit-outer-spin-button { -webkit-appearance: none; }
         #tabla-multiplicar td input { -moz-appearance: textfield; }
 
-        /* Estados de celdas */
         #tabla-multiplicar td.celda-vacia      { background-color: #fafafa; }
         #tabla-multiplicar td.celda-vacia:hover { background-color: #f0ecff; }
         #tabla-multiplicar td.celda-correcta   { background-color: var(--correct-bg); }
@@ -283,11 +553,9 @@
         #tabla-multiplicar td.celda-incorrecta input { color: var(--wrong); }
 
         /* ===========================
-           MODAL DE PISTAS (overlay)
-           Reemplaza la sección fija anterior
+           MODALES (OVERLAYS)
            =========================== */
-        /* Modal de pistas de ejercicios (mismo estilo que el de tabla) */
-        #modal-pistas-ejercicio-overlay {
+        .modal-sheet-overlay {
             display: none;
             position: fixed;
             inset: 0;
@@ -297,88 +565,20 @@
             align-items: flex-end;
             padding: 10px;
         }
-        #modal-pistas-ejercicio-overlay.visible { display: flex; }
+        .modal-sheet-overlay.visible { display: flex; }
 
-        #modal-pistas-ejercicio-box {
+        .modal-sheet-box {
             background: #fffef0;
             border: 3px solid var(--secondary);
             border-radius: 24px 24px 20px 20px;
             padding: 20px 20px 25px;
             width: 100%;
             max-width: 600px;
-            max-height: 85vh;
+            max-height: 88vh;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
             animation: slideUp 0.25s ease;
-        }
-
-        /* Layout vertical estándar para multiplicaciones en las pistas */
-        .mult-vertical-ejemplo {
-            font-family: 'Fredoka One', cursive;
-            font-size: 1.4rem;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: flex-end;
-            line-height: 1.2;
-            background: white;
-            border-radius: 12px;
-            padding: 12px 20px;
-            border: 2px solid #e0d8ff;
-            margin: 8px auto;
-        }
-        .mult-vertical-ejemplo .mv-line {
-            width: 100%;
-            height: 3px;
-            background: var(--text);
-            margin: 6px 0;
-        }
-        .mult-vertical-ejemplo .mv-resultado {
-            color: var(--primary);
-        }
-        .mult-paso {
-            background: white;
-            border-radius: 12px;
-            padding: 10px 14px;
-            margin-bottom: 10px;
-            border: 1px solid #f0e0c0;
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
-        .mult-paso b { color: var(--primary); }
-        .mult-paso-num {
-            font-family: 'Fredoka One', cursive;
-            font-size: 1.1rem;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: flex-end;
-            line-height: 1.3;
-            margin: 6px 0;
-        }
-        .mv-sub-line { width:100%; height:2px; background:#aaa; margin:4px 0; }
-
-        #modal-pistas-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.55);
-            z-index: 1000;
-            justify-content: center;
-            align-items: flex-end; /* aparece desde abajo en móvil */
-            padding: 10px;
-        }
-        #modal-pistas-overlay.visible { display: flex; }
-
-        #modal-pistas-box {
-            background: #fffef0;
-            border: 3px solid var(--secondary);
-            border-radius: 24px 24px 20px 20px;
-            padding: 20px 20px 25px;
-            width: 100%;
-            max-width: 600px;
-            max-height: 85vh;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            animation: slideUp 0.25s ease;
+            text-align: left;
         }
 
         @keyframes slideUp {
@@ -386,35 +586,40 @@
             to   { transform: translateY(0);    opacity: 1; }
         }
 
+        @keyframes popIn {
+            from { transform: scale(0.78); opacity: 0; }
+            to   { transform: scale(1);    opacity: 1; }
+        }
+
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             margin-bottom: 15px;
         }
         .modal-header h3 {
             font-family: 'Fredoka One', cursive;
             color: var(--primary);
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             margin: 0;
         }
 
-        /* Botón "Atrás" dentro del modal */
         .btn-modal-cerrar {
             background: var(--primary);
             color: white;
             border: none;
-            padding: 8px 18px;
+            padding: 8px 16px;
             border-radius: 15px;
             font-family: 'Fredoka One', cursive;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
-            box-shadow: 0 3px 0 #4d3db0;
+            box-shadow: 0 3px 0 var(--primary-dark);
             margin: 0;
+            flex-shrink: 0;
         }
-        .btn-modal-cerrar:active { transform: translateY(2px); box-shadow: 0 1px 0 #4d3db0; }
+        .btn-modal-cerrar:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--primary-dark); }
 
-        /* Ítem de pista dentro del modal */
         .pista-item {
             display: flex;
             align-items: flex-start;
@@ -430,9 +635,159 @@
         .pista-emoji { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
 
         /* ===========================
-           CELEBRACIÓN: tabla completa
+           STEPPER INTERACTIVO DE PISTAS
+           (compartido por Multiplicaciones y Divisiones)
            =========================== */
-        #celebracion-overlay {
+        .stepper-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .step-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e6e0ff;
+            color: var(--primary);
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            border: 2px solid transparent;
+        }
+        .step-dot.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.12);
+            box-shadow: 0 3px 8px rgba(108, 92, 231, 0.35);
+        }
+        .step-dot.done {
+            background: var(--correct-bg);
+            color: var(--correct);
+            border-color: var(--correct);
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 18px;
+            padding: 16px;
+            border: 2px solid #e0d8ff;
+            animation: popIn 0.22s ease;
+            margin-bottom: 14px;
+        }
+        .step-title {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            font-size: 1.14rem;
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-body {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #444;
+        }
+        .example-box {
+            background: #f8f7ff;
+            border: 2px dashed var(--accent);
+            border-radius: 14px;
+            padding: 12px;
+            margin-top: 10px;
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+            color: var(--text);
+            font-size: 1.06rem;
+            line-height: 1.5;
+        }
+        .bags-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .visual-bag {
+            background: #fffef5;
+            border: 2px solid var(--secondary);
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-size: 1.15rem;
+            min-width: 90px;
+        }
+        .visual-bag small {
+            display: block;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #666;
+            margin-top: 4px;
+        }
+        .stepper-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .btn-step {
+            padding: 10px 16px;
+            font-size: 0.95rem;
+            border-radius: 16px;
+            margin: 0;
+        }
+        .btn-step:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .truco-tapar-box {
+            background: linear-gradient(135deg, #fff5eb, #f3efff);
+            border: 2px solid var(--secondary);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 10px;
+            font-size: 0.93rem;
+            line-height: 1.55;
+        }
+        .num-tapado {
+            display: inline-block;
+            background: #2d3436;
+            color: #ffeaa7;
+            padding: 0 5px;
+            border-radius: 6px;
+            font-family: 'Fredoka One', cursive;
+            margin-left: 2px;
+        }
+        .num-visible {
+            display: inline-block;
+            background: #d4f7ee;
+            color: #007f66;
+            padding: 0 5px;
+            border-radius: 6px;
+            font-family: 'Fredoka One', cursive;
+        }
+        .mult-paso-num {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.15rem;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-end;
+            line-height: 1.3;
+            margin: 4px auto;
+        }
+        .mv-sub-line { width: 100%; height: 3px; background: var(--text); margin: 4px 0; border-radius: 2px; }
+
+        /* ===========================
+           MODALES CENTRADOS (ABOUT, CELEBRACIÓN, CONFIRMACIÓN)
+           =========================== */
+        .modal-center-overlay {
             display: none;
             position: fixed;
             inset: 0;
@@ -442,30 +797,74 @@
             align-items: center;
             padding: 15px;
         }
-        #celebracion-overlay.visible { display: flex; }
+        .modal-center-overlay.visible { display: flex; }
 
-        #celebracion-box {
+        .modal-center-box {
             background: white;
             border-radius: 28px;
-            border: 4px solid var(--correct);
-            padding: 30px 25px;
-            max-width: 420px;
+            border: 4px solid var(--primary);
+            padding: 28px 24px;
+            max-width: 430px;
             width: 100%;
             text-align: center;
             animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+            position: relative;
+            z-index: 2;
         }
 
-        @keyframes popIn {
-            from { transform: scale(0.7); opacity: 0; }
-            to   { transform: scale(1);   opacity: 1; }
-        }
-
+        #celebracion-box { border-color: var(--correct); }
         #celebracion-box .cel-emoji { font-size: 3.5rem; display: block; margin-bottom: 10px; }
-        #celebracion-box h2 { font-family: 'Fredoka One', cursive; color: var(--correct); font-size: 1.6rem; margin-bottom: 10px; }
+        #celebracion-box h2 { font-family: 'Fredoka One', cursive; color: var(--correct); font-size: 1.55rem; margin: 0 0 10px 0; }
         #celebracion-box p  { font-size: 0.97rem; line-height: 1.6; color: #444; margin-bottom: 20px; }
 
+        #about-box {
+            border-color: var(--secondary);
+            background: linear-gradient(180deg, #ffffff 0%, #fff8f5 100%);
+        }
+        .about-illustration {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 6px;
+        }
+        #about-box h2 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 0 0 12px 0;
+        }
+        #about-box p {
+            font-size: 1.03rem;
+            line-height: 1.65;
+            color: #444;
+            margin: 0 0 18px 0;
+        }
+        .about-name-highlight {
+            font-family: 'Fredoka One', cursive;
+            color: #e84393;
+            font-size: 1.14rem;
+        }
+        .about-dad-highlight {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            font-size: 1.08rem;
+        }
+
+        #confirm-box { border-color: var(--secondary); }
+        #confirm-box h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            font-size: 1.3rem;
+        }
+        #confirm-box p {
+            font-size: 0.98rem;
+            color: #555;
+            line-height: 1.5;
+            margin: 0 0 20px 0;
+        }
+
         /* Confeti simple con CSS */
-        .confeti-wrap { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+        .confeti-wrap { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 1; }
         .confeti { position: absolute; width: 10px; height: 10px; border-radius: 2px; animation: caer 2.5s ease-in forwards; }
         @keyframes caer {
             0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
@@ -476,32 +875,71 @@
            ESTILOS DE IMPRESIÓN
            =========================== */
         @media print {
-            /* Ocultar todo menos la tabla */
             body > *                         { display: none !important; }
             #tabla-screen                    { display: block !important; box-shadow: none; border: none; padding: 0; max-width: 100%; }
             .tabla-acciones, .tabla-barra-wrap, .tabla-score, .tabla-instruccion { display: none !important; }
             #tabla-multiplicar               { min-width: 100%; }
             #tabla-multiplicar th            { background-color: #6c5ce7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             #tabla-multiplicar td input      { font-size: 0.9rem; }
-            /* Título especial para impresión */
             #print-title                     { display: block !important; font-family: 'Fredoka One', cursive; font-size: 1.4rem; text-align: center; margin-bottom: 15px; color: #6c5ce7; }
         }
 
-        /* El título de impresión está oculto en pantalla */
         #print-title { display: none; }
+
+        /* ===========================
+           ADAPTACIÓN MÓVIL
+           =========================== */
+        @media (max-width: 480px) {
+            .container { padding: 22px 16px; border-radius: 24px; }
+            h1 { font-size: 1.38rem; }
+            .mode-tab { font-size: 0.95rem; padding: 11px 6px; }
+            .multiplication-vertical { font-size: 2.8rem; padding: 14px 22px; }
+            .division-galera { font-size: 2.2rem; padding: 14px 18px; }
+            .div-cociente-slot { font-size: 1.7rem; }
+            button { padding: 13px 18px; font-size: 1rem; }
+        }
     </style>
 </head>
 <body>
 
     <!-- ===========================
-         PANTALLA 1: CONFIGURACIÓN
+         PANTALLA 1: MENÚ PRINCIPAL HOMOGÉNEO
          =========================== -->
     <div id="setup-screen" class="container">
-        <h1>Bienvenidos a la práctica de Multiplicaciones - PRACTIMULTIS ✏️</h1>
+        <h1>Bienvenidos a PRACTIMULTIS ✏️</h1>
 
-        <!-- Cantidad de ejercicios: ahora hasta 10 -->
+        <!-- Explicación amigable e instrucciones de cuaderno y lápiz -->
+        <div class="welcome-box">
+            <p>
+                Este sitio está diseñado para que los pequeños de primaria practiquen de forma interactiva y amigable sus conocimientos de <b>multiplicaciones y divisiones</b>. 🌟
+            </p>
+            <div class="welcome-tip">
+                <span>📓</span>
+                <span><b>¿Cómo practicar?</b> Ten a la mano tu <b>cuaderno o una hoja cuadriculada y un lápiz</b> para resolver cada ejercicio con calma, y luego escribe tus respuestas numéricas en las casillas.</span>
+            </div>
+            <div class="welcome-tip">
+                <span>💡</span>
+                <span>Al terminar recibirás una <b>calificación</b> con el paso a paso de cada ejercicio, y si necesitas ayuda en cualquier momento podrás usar el botón <b>Pista Interactiva</b>.</span>
+            </div>
+        </div>
+
+        <!-- Selector homogéneo de operación -->
+        <div class="mode-tabs" role="tablist" aria-label="Tipo de operación">
+            <button id="tab-mult" class="mode-tab active" role="tab" aria-selected="true" onclick="selectMode('mult')">
+                ✖️ Multiplicaciones
+            </button>
+            <button id="tab-div" class="mode-tab" role="tab" aria-selected="false" onclick="selectMode('div')">
+                ➗ Divisiones
+            </button>
+        </div>
+
+        <p id="mode-subtitle" class="mode-subtitle">
+            Elige cuántos ejercicios y de cuántas cifras quieres practicar hoy. ✨
+        </p>
+
+        <!-- Configuración compartida -->
         <div class="setup-group">
-            <label>¿Cuántos ejercicios quieres practicar?</label>
+            <label for="num-exercises">¿Cuántos ejercicios quieres practicar?</label>
             <select id="num-exercises">
                 <option value="1">1 ejercicio</option>
                 <option value="2">2 ejercicios</option>
@@ -516,53 +954,48 @@
             </select>
         </div>
 
-        <!-- Número de cifras -->
         <div class="setup-group">
-            <label>¿De cuántas cifras?</label>
-            <select id="num-digits">
-                <option value="1">1 cifra</option>
-                <option value="2" selected>2 cifras</option>
-                <option value="3">3 cifras</option>
-                <option value="4">4 cifras</option>
-            </select>
+            <label id="digits-label" for="num-digits">¿De cuántas cifras?</label>
+            <select id="num-digits"></select>
         </div>
 
         <button onclick="startPractice()">¡VAMOS A JUGAR!</button>
 
-        <!-- Sección de acceso a la tabla interactiva -->
+        <!-- Sección de tabla interactiva 10×10 -->
         <div class="tabla-section">
             <h2>📊 Practica las tablas de multiplicar</h2>
             <p>¡Llena la tabla completa del 1 al 10!<br>Escribe el resultado de cada multiplicación y ve si aciertas. 🌟</p>
             <button class="btn-tabla" onclick="abrirTabla()">¡IR A LA TABLA! 🔢</button>
         </div>
+
+        <!-- Botoncito About -->
+        <div class="about-footer">
+            <button class="btn-about" onclick="abrirModalAbout()">💖 About</button>
+        </div>
     </div>
 
 
     <!-- ===========================
-         PANTALLA 2: EJERCICIOS
+         PANTALLA 2: PRÁCTICA UNIFICADA (MULTIPLICACIÓN Y DIVISIÓN)
          =========================== -->
     <div id="practice-screen" class="container hidden">
 
-        <!-- Botón volver a configuración -->
         <button class="btn-back-settings" onclick="backToSettings()">⚙️ CAMBIAR CONFIGURACIÓN</button>
         <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
 
-        <!-- Progreso del ejercicio -->
+        <div id="practice-mode-badge" class="practice-mode-badge">✖️ Multiplicaciones</div>
         <div id="progress-info" style="font-weight: 600; margin-bottom: 5px;">Ejercicio 1 de X</div>
         <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
 
-        <!-- Ejercicio actual (generado por JS) -->
         <div id="current-exercise-container"></div>
 
-        <!-- Navegación entre ejercicios -->
         <div class="nav-buttons">
             <button id="btn-prev" onclick="prevExercise()">ATRÁS</button>
             <button id="btn-next" onclick="nextExercise()">SIGUIENTE</button>
         </div>
 
-        <!-- Botones de pista y resultado -->
         <div style="margin-top: 20px;">
-            <button id="btn-hint" class="btn-hint" onclick="abrirModalPistasEjercicio()">DAME PISTAS 💡</button>
+            <button id="btn-hint" class="btn-hint" onclick="abrirPistaInteractiva()">🎮 PISTA INTERACTIVA 💡</button>
             <button id="btn-finish" class="hidden" onclick="checkResults()">VER MI RESULTADO</button>
         </div>
     </div>
@@ -572,10 +1005,10 @@
          PANTALLA 3: RESULTADOS
          =========================== -->
     <div id="result-screen" class="container hidden">
-        <h1>¡Examen Terminado! 🌈</h1>
-        <div id="score-summary" style="font-size: 1.3rem; margin-bottom: 25px;"></div>
+        <h1 id="result-title">¡Práctica Terminada! 🌈</h1>
+        <div id="score-summary" style="font-size: 1.2rem; margin-bottom: 25px; line-height: 1.55;"></div>
         <div id="results-detail"></div>
-        <button onclick="location.reload()" style="margin-top: 25px;">VOLVER A INICIO</button>
+        <button onclick="volverInicio()" style="margin-top: 25px;">VOLVER A INICIO</button>
     </div>
 
 
@@ -584,60 +1017,64 @@
          =========================== -->
     <div id="tabla-screen" class="hidden">
 
-        <!-- Título visible en pantalla (el de impresión se muestra solo al imprimir) -->
         <div id="print-title">Tabla de Multiplicar 1 al 10 — ¡Llenada por mí! 🌟</div>
         <h1>📊 Tabla de Multiplicar 1 al 10</h1>
         <p class="tabla-instruccion">Escribe el resultado de cada casilla. ✅ Verde = correcto &nbsp; ❌ Rojo = incorrecto</p>
 
-        <!-- Contador de aciertos -->
         <div class="tabla-score" id="tabla-score-texto">Casillas correctas: 0 / 100</div>
         <div class="tabla-barra-wrap"><div class="tabla-barra" id="tabla-barra"></div></div>
 
-        <!-- Botones de acción -->
         <div class="tabla-acciones">
             <button class="btn-volver"      onclick="cerrarTabla()">← VOLVER AL INICIO</button>
-            <button class="btn-hint"        onclick="abrirModalPistas()">DAME PISTAS 💡</button>
+            <button class="btn-hint"        onclick="abrirModalPistasTabla()">DAME PISTAS 💡</button>
             <button class="btn-print"       onclick="imprimirTabla()">🖨️ IMPRIME TU TABLA</button>
             <button class="btn-reset-tabla" onclick="resetTabla()">🔄 BORRAR TODO</button>
         </div>
 
-        <!-- Tabla con scroll horizontal en móvil -->
         <div class="tabla-wrapper">
-            <table id="tabla-multiplicar">
-                <!-- Contenido generado por JS -->
-            </table>
+            <table id="tabla-multiplicar"></table>
         </div>
     </div>
 
 
-
     <!-- ===========================
-         MODAL DE PISTAS — EJERCICIOS
-         Aparece sobre el ejercicio actual, explica el método
-         con ejemplos verticales estándar sin revelar el resultado
+         MODAL DE PISTA INTERACTIVA (MULTIPLICACIÓN Y DIVISIÓN)
          =========================== -->
-    <div id="modal-pistas-ejercicio-overlay" role="dialog" aria-modal="true" aria-label="Pistas del ejercicio">
-        <div id="modal-pistas-ejercicio-box">
+    <div id="modal-pista-interactiva-overlay" class="modal-sheet-overlay" role="dialog" aria-modal="true" aria-label="Pista interactiva paso a paso">
+        <div id="modal-pista-interactiva-box" class="modal-sheet-box">
             <div class="modal-header">
-                <h3 id="modal-ejercicio-titulo">💡 Pistas para multiplicar</h3>
-                <button class="btn-modal-cerrar" onclick="cerrarModalPistasEjercicio()">← ATRÁS</button>
+                <h3 id="modal-pista-titulo">🎮 Los 4 pasos mágicos</h3>
+                <button class="btn-modal-cerrar" onclick="cerrarPistaInteractiva()">← ATRÁS</button>
             </div>
-            <div id="modal-pistas-ejercicio-contenido"></div>
-            <div style="text-align:center;margin-top:12px;">
-                <button class="btn-modal-cerrar" onclick="cerrarModalPistasEjercicio()">← VOLVER AL EJERCICIO</button>
+
+            <!-- Indicador de pasos (1 a 4) -->
+            <div class="stepper-dots" id="stepper-dots"></div>
+
+            <!-- Contenido del paso actual -->
+            <div id="step-content"></div>
+
+            <!-- Botones de navegación entre pasos -->
+            <div class="stepper-nav">
+                <button id="btn-step-prev" class="btn-volver btn-step" onclick="cambiarPasoPista(-1)">← Anterior paso</button>
+                <span id="step-counter" style="font-weight:700; color: var(--primary); font-size: 0.92rem;">Paso 1 de 4</span>
+                <button id="btn-step-next" class="btn-step" onclick="cambiarPasoPista(1)">Siguiente paso →</button>
+            </div>
+
+            <div style="text-align:center;margin-top:8px;">
+                <button class="btn-modal-cerrar" onclick="cerrarPistaInteractiva()">← VOLVER AL EJERCICIO</button>
             </div>
         </div>
     </div>
 
+
     <!-- ===========================
-         MODAL DE PISTAS (overlay flotante)
-         Se abre sobre la tabla en móvil y escritorio
+         MODAL DE PISTAS — TABLA 10×10
          =========================== -->
-    <div id="modal-pistas-overlay" role="dialog" aria-modal="true" aria-label="Pistas para las tablas">
-        <div id="modal-pistas-box">
+    <div id="modal-pistas-overlay" class="modal-sheet-overlay" role="dialog" aria-modal="true" aria-label="Pistas para las tablas">
+        <div id="modal-pistas-box" class="modal-sheet-box">
             <div class="modal-header">
                 <h3>💡 Pistas para recordar las tablas</h3>
-                <button class="btn-modal-cerrar" onclick="cerrarModalPistas()">← ATRÁS</button>
+                <button class="btn-modal-cerrar" onclick="cerrarModalPistasTabla()">← ATRÁS</button>
             </div>
 
             <div class="pista-item">
@@ -681,26 +1118,57 @@
             </div>
 
             <div style="text-align: center; margin-top: 10px;">
-                <button class="btn-modal-cerrar" onclick="cerrarModalPistas()">← VOLVER A LA TABLA</button>
+                <button class="btn-modal-cerrar" onclick="cerrarModalPistasTabla()">← VOLVER A LA TABLA</button>
             </div>
         </div>
     </div>
 
 
     <!-- ===========================
-         OVERLAY DE CELEBRACIÓN (tabla completa)
+         MODAL ABOUT (DEDICATORIA A GABY VESGA DE SU PAPÁ HERNÁN)
          =========================== -->
-    <div id="celebracion-overlay" role="dialog" aria-modal="true">
-        <!-- Confeti generado por JS -->
+    <div id="about-overlay" class="modal-center-overlay" role="dialog" aria-modal="true" aria-label="Acerca de PRACTIMULTIS">
+        <div id="about-box" class="modal-center-box">
+            <div class="about-illustration">✨💖🌟</div>
+            <h2>Sobre PRACTIMULTIS</h2>
+            <p>
+                <b>PRACTIMULTIS</b> es un programita dedicado con mucho amor a mi hija
+                <span class="about-name-highlight">Gaby Vesga</span>, de su papá
+                <span class="about-dad-highlight">Hernán</span> 💖✨
+            </p>
+            <p style="font-size: 0.92rem; color: #666; margin-top: -8px;">
+                ¡Que cada multiplicación y división sea una aventura llena de aprendizajes y estrellas! 🌈📚
+            </p>
+            <button class="btn-tabla" onclick="cerrarModalAbout()">¡QUÉ LINDO! 💕</button>
+        </div>
+    </div>
+
+
+    <!-- ===========================
+         MODAL DE CONFIRMACIÓN AMIGABLE
+         =========================== -->
+    <div id="confirm-overlay" class="modal-center-overlay" role="dialog" aria-modal="true" aria-label="Confirmar acción">
+        <div id="confirm-box" class="modal-center-box">
+            <h3 id="confirm-title">¿Confirmamos? 🤔</h3>
+            <p id="confirm-message"></p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button class="btn-volver" onclick="cerrarConfirm(false)">CANCELAR</button>
+                <button class="btn-hint" id="confirm-ok-btn" onclick="cerrarConfirm(true)">SÍ, CONTINUAR</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===========================
+         OVERLAY DE CELEBRACIÓN (TABLA COMPLETA)
+         =========================== -->
+    <div id="celebracion-overlay" class="modal-center-overlay" role="dialog" aria-modal="true">
         <div class="confeti-wrap" id="confeti-wrap"></div>
 
-        <div id="celebracion-box">
+        <div id="celebracion-box" class="modal-center-box">
             <span class="cel-emoji">🏆</span>
-            <h2>¡Lo lograste! ¡Eres increíble!</h2>
-            <p>
-                ¡Completaste todas las 100 casillas correctamente! 🎉<br><br>
-                Aprender las tablas de multiplicar es como tener una <b>superpotencia matemática</b>: te ayudará en la escuela, al hacer compras, al medir cosas y en muchísimas situaciones de la vida. ¡Cada tabla que memorizas te hace más listo! 🧠✨
-            </p>
+            <h2 id="cel-titulo">¡Lo has hecho increíble!</h2>
+            <p id="cel-mensaje"></p>
             <button class="btn-print" onclick="imprimirTabla()">🖨️ IMPRIME TU TABLA</button>
             <button onclick="cerrarCelebracion()" style="margin-top: 5px;">¡SEGUIR PRACTICANDO! 💪</button>
         </div>
@@ -712,106 +1180,380 @@
          =========================== -->
     <script>
         /* ===========================
-           VARIABLES GLOBALES
+           VARIABLES GLOBALES Y DATOS
            =========================== */
+        let currentMode = 'mult'; // 'mult' o 'div'
         let currentExercises = [];
         let currentIndex = 0;
-        let userAnswers  = [];
-        let tablaYaCelebro = false; // evita mostrar celebración más de una vez
+        let userAnswers = [];
+        let currentHintStep = 0;  // 0..3 para la Pista Interactiva
+        let tablaYaCelebro = false;
+        let confirmCallback = null;
 
-        /* ===========================
-           GENERACIÓN DE EJERCICIOS
-           =========================== */
+        // Historias prácticas para Multiplicación
+        const temasMultiplicacion = [
+            { emoji: '🍬', grupo: 'bolsitas',  item: 'dulces' },
+            { emoji: '🍎', grupo: 'canastas',  item: 'manzanas' },
+            { emoji: '🧱', grupo: 'cajas',     item: 'bloques' },
+            { emoji: '🍪', grupo: 'bandejas',  item: 'galletas' },
+            { emoji: '⭐', grupo: 'álbumes',   item: 'estrellas' },
+            { emoji: '🖍️', grupo: 'estuches',  item: 'colores' }
+        ];
 
-        // Genera un número aleatorio de N dígitos
+        // Historias prácticas para División
+        const temasDivision = [
+            { emoji: '🍬', objeto: 'dulces',    destino: 'bolsitas' },
+            { emoji: '🍎', objeto: 'manzanas',  destino: 'canastas' },
+            { emoji: '🧱', objeto: 'bloques',   destino: 'torres' },
+            { emoji: '🍪', objeto: 'galletas',  destino: 'platos' },
+            { emoji: '⭐', objeto: 'estrellas', destino: 'cohetes' },
+            { emoji: '🪙', objeto: 'monedas',   destino: 'cofres' }
+        ];
+
+        // Mensajes de felicitación aleatorios y 100% neutrales (sin género)
+        const mensajesPerfectos = [
+            '¡Lo has hecho muy bien! Todas las respuestas fueron correctas. 🏆✨',
+            '¡Nos ha ido muy bien en las operaciones! No hay correcciones para hacer, hemos avanzado mucho. 🌟🎉',
+            '¡Excelente trabajo! Resolviste cada ejercicio con mucha concentración y acierto. 🧠✨',
+            '¡Puntaje perfecto! Cada número quedó en su lugar exacto, ¡qué gran progreso! 🌈🏆',
+            '¡Fabuloso! Todas las operaciones salieron impecables, tu práctica está dando grandes frutos. ⭐💛',
+            '¡Qué alegría! Acertaste todo sin ningún error, paso a paso las matemáticas se vuelven más fáciles. 🚀✨',
+            '¡Brillante resultado! Tu esfuerzo y dedicación con el cuaderno y el lápiz se notan muchísimo. 📓🌟',
+            '¡Maravilloso! Completaste toda la ronda con respuestas 100% correctas. 🎊💖',
+            '¡Súper bien! Cada ejercicio fue resuelto de maravilla, seguimos subiendo de nivel. 🏅✨',
+            '¡Impresionante! Todas tus respuestas coincidieron a la perfección, ¡a celebrar este logro! 🎉🌟'
+        ];
+
+        const mensajesIntermedios = [
+            '¡Muy buen trabajo! Acertaste {ok} de {total}. Revisa abajo los detalles para seguir mejorando cada día. 😊✨',
+            '¡Vas por muy buen camino! Lograste {ok} de {total} aciertos. Mirar el paso a paso te ayudará a perfeccionar los que faltaron. 🌟',
+            '¡Gran esfuerzo! Conseguiste {ok} de {total} respuestas correctas. Cada práctica suma muchísimo aprendizaje. 💪✨',
+            '¡Bien hecho! Acertaste {ok} de {total}. Abajo tienes las explicaciones para repasar juntos con tranquilidad. 📘💛',
+            '¡Vamos avanzando muy bien! Tuviste {ok} de {total} correctas; leer cada paso hará la próxima ronda aún más fácil. 🌈',
+            '¡Qué buen avance! Lograste {ok} de {total} aciertos. ¡Sigue practicando así con tu cuaderno y lápiz! ✏️🌟'
+        ];
+
+        const mensajesAnimo = [
+            'Acertaste {ok} de {total}. ¡No pasa nada! Equivocarse es parte de aprender; lee abajo el paso a paso y verás cómo cada vez sale mejor. 💪🌟',
+            'Lograste {ok} de {total} en esta ronda. ¡Ánimo! Revisa con calma las explicaciones de abajo y vuelve a intentarlo cuando quieras. 💛✨',
+            'Conseguiste {ok} de {total} aciertos. Recuerda que las matemáticas se dominan practicando poquito a poquito, ¡sigue adelante! 🚀📘',
+            'Tuviste {ok} de {total} correctas. ¡Cada intento cuenta! Mira los pasos de abajo para descubrir el truco de cada ejercicio. 🌱✨',
+            'Acertaste {ok} de {total} hoy. ¡Excelente actitud por intentarlo! Con un repaso tranquilo de las explicaciones, la próxima vez irá aún mejor. 🌈💪',
+            'Lograste {ok} de {total}. ¡A seguir practicando con alegría! Abajo tienes cada operación explicada de forma sencilla. ⭐✏️'
+        ];
+
+        const mensajesTablaCompleta = [
+            '¡Completaste las 100 casillas correctamente! 🎉 Aprender las tablas de multiplicar es una gran superpotencia que te acompañará siempre en la escuela y en la vida diaria. 🧠✨',
+            '¡Todas las 100 respuestas quedaron perfectas! 🌟 Tu dedicación y constancia hicieron que toda la tabla brillara en verde. ¡Qué gran logro! 🏆',
+            '¡Lo has hecho de maravilla! Llenaste las 100 casillas sin dejar ninguna pendiente. Cada tabla que dominas hace que multiplicar y dividir sea súper fácil. 🚀💛',
+            '¡Qué avance tan grande! Completaste la tabla del 1 al 10 al 100%. Puedes imprimirla con orgullo como recuerdo de tu esfuerzo. 🖨️🌈',
+            '¡Nos ha ido increíble con las tablas! Todas las 100 casillas están correctas, ¡un paso enorme en tu camino matemático! 🎊✨'
+        ];
+
+        function elegirAlAzar(lista) {
+            return lista[Math.floor(Math.random() * lista.length)];
+        }
+
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
         function getRandomNumber(digits) {
             const min = Math.pow(10, digits - 1);
             const max = Math.pow(10, digits) - 1;
             return Math.floor(Math.random() * (max - min + 1)) + min;
         }
 
-        // Para 1 cifra: genera pares únicos sin repetir la misma multiplicación exacta.
-        // Considera a×b y b×a como diferentes (son presentaciones distintas).
-        function generarEjerciciosSinRepetir(count, digits) {
+        /* ===========================
+           SELECTOR DE MODO EN EL MENÚ
+           =========================== */
+
+        function selectMode(mode) {
+            currentMode = mode;
+            const tabMult = document.getElementById('tab-mult');
+            const tabDiv  = document.getElementById('tab-div');
+            const subtitle = document.getElementById('mode-subtitle');
+            const digitsLabel = document.getElementById('digits-label');
+            const digitsSelect = document.getElementById('num-digits');
+
+            if (mode === 'mult') {
+                tabMult.classList.add('active');
+                tabMult.setAttribute('aria-selected', 'true');
+                tabDiv.classList.remove('active');
+                tabDiv.setAttribute('aria-selected', 'false');
+
+                subtitle.textContent = 'Elige cuántos ejercicios y de cuántas cifras quieres multiplicar hoy. ✨';
+                digitsLabel.textContent = '¿De cuántas cifras?';
+                digitsSelect.innerHTML = `
+                    <option value="1">1 cifra (Ej: 4 × 6 — Nivel Exploración 🌱)</option>
+                    <option value="2" selected>2 cifras (Ej: 23 × 14 — Nivel Aventura 🚀)</option>
+                    <option value="3">3 cifras (Ej: 215 × 124 — Nivel Estrella ⭐)</option>
+                    <option value="4">4 cifras (Ej: 1234 × 2105 — Nivel Desafío 🏆)</option>
+                `;
+            } else {
+                tabDiv.classList.add('active');
+                tabDiv.setAttribute('aria-selected', 'true');
+                tabMult.classList.remove('active');
+                tabMult.setAttribute('aria-selected', 'false');
+
+                subtitle.textContent = 'Elige cuántos ejercicios y entre cuántas cifras quieres dividir hoy. ✨';
+                digitsLabel.textContent = '¿Dividir entre cuántas cifras?';
+                digitsSelect.innerHTML = `
+                    <option value="1" selected>1 cifra (Ej: 24 ÷ 4 — Nivel Exploración 🌱)</option>
+                    <option value="2">2 cifras (Ej: 360 ÷ 12 — Nivel Aventura 🚀)</option>
+                    <option value="3">3 cifras (Ej: 2400 ÷ 120 — Nivel Estrella ⭐)</option>
+                `;
+            }
+        }
+
+        /* ===========================
+           CONFIRMACIÓN AMIGABLE Y NAVEGACIÓN
+           =========================== */
+
+        function mostrarConfirm(titulo, mensaje, onConfirm) {
+            document.getElementById('confirm-title').textContent = titulo;
+            document.getElementById('confirm-message').textContent = mensaje;
+            confirmCallback = onConfirm;
+            document.getElementById('confirm-overlay').classList.add('visible');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarConfirm(aceptado) {
+            document.getElementById('confirm-overlay').classList.remove('visible');
+            document.body.style.overflow = '';
+            const cb = confirmCallback;
+            confirmCallback = null;
+            if (aceptado && typeof cb === 'function') {
+                cb();
+            }
+        }
+
+        function volverInicio() {
+            document.getElementById('practice-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('tabla-screen').classList.add('hidden');
+            document.getElementById('setup-screen').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function backToSettings() {
+            mostrarConfirm(
+                '⚙️ ¿Volver al inicio?',
+                '¿Quieres volver al menú principal y cambiar la configuración? Se perderá lo que has escrito en esta ronda.',
+                () => {
+                    document.getElementById('practice-screen').classList.add('hidden');
+                    document.getElementById('setup-screen').classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                }
+            );
+        }
+
+        function mostrarAviso(msg) {
+            let aviso = document.getElementById('aviso-siguiente');
+            if (!aviso) {
+                aviso = document.createElement('p');
+                aviso.id = 'aviso-siguiente';
+                aviso.style.cssText = 'color:#e17055;font-weight:700;margin-top:12px;font-size:1rem;';
+                document.getElementById('current-exercise-container').appendChild(aviso);
+            }
+            aviso.textContent = msg;
+            clearTimeout(aviso._t);
+            aviso._t = setTimeout(() => { aviso.textContent = ''; }, 2600);
+        }
+
+        /* ===========================
+           GENERACIÓN DE EJERCICIOS
+           =========================== */
+
+        function generarMultiplicaciones(count, digits) {
             const ejercicios = [];
 
             if (digits === 1) {
-                // Todos los pares posibles (1-9 × 1-9) = 81 combinaciones
                 const todosLosPares = [];
                 for (let a = 1; a <= 9; a++) {
                     for (let b = 1; b <= 9; b++) {
                         todosLosPares.push([a, b]);
                     }
                 }
-                // Mezclar con Fisher-Yates
                 for (let i = todosLosPares.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     [todosLosPares[i], todosLosPares[j]] = [todosLosPares[j], todosLosPares[i]];
                 }
-                // Tomar los primeros N (máximo 81, pero el select solo llega a 10)
                 for (let i = 0; i < Math.min(count, todosLosPares.length); i++) {
                     const [n1, n2] = todosLosPares[i];
-                    ejercicios.push({ n1, n2, ans: n1 * n2, digits });
+                    const tema = temasMultiplicacion[randomInt(0, temasMultiplicacion.length - 1)];
+                    ejercicios.push({ type: 'mult', n1, n2, ans: n1 * n2, digits, tema });
                 }
             } else {
-                // Para 2+ cifras hay suficientes combinaciones; se usa aleatorio simple
-                for (let i = 0; i < count; i++) {
+                const usados = new Set();
+                let intentos = 0;
+                while (ejercicios.length < count && intentos < 250) {
+                    intentos++;
                     const n1 = getRandomNumber(digits);
                     const n2 = getRandomNumber(digits);
-                    ejercicios.push({ n1, n2, ans: n1 * n2, digits });
+                    const key = `${n1}x${n2}`;
+                    if (!usados.has(key)) {
+                        usados.add(key);
+                        const tema = temasMultiplicacion[randomInt(0, temasMultiplicacion.length - 1)];
+                        ejercicios.push({ type: 'mult', n1, n2, ans: n1 * n2, digits, tema });
+                    }
                 }
             }
 
             return ejercicios;
         }
 
-        /* ===========================
-           PANTALLA DE EJERCICIOS
-           =========================== */
+        function generarDivisiones(count, digits) {
+            const lista = [];
+            const usados = new Set();
+            let intentos = 0;
 
-        // Regresa a la pantalla de configuración
-        function backToSettings() {
-            if (confirm("¿Quieres volver al inicio y cambiar los ejercicios? Se perderá lo que has escrito.")) {
-                document.getElementById('practice-screen').classList.add('hidden');
-                document.getElementById('setup-screen').classList.remove('hidden');
+            while (lista.length < count && intentos < 500) {
+                intentos++;
+                let divisor, cociente, residuo, dividendo;
+                const esExacta = Math.random() < 0.55;
+
+                if (digits === 1) {
+                    divisor = randomInt(2, 9);
+                    const minCoc = Math.max(2, Math.ceil(10 / divisor));
+                    const maxCoc = Math.floor(99 / divisor);
+                    cociente = randomInt(minCoc, maxCoc);
+                    residuo = esExacta ? 0 : randomInt(1, divisor - 1);
+                    dividendo = divisor * cociente + residuo;
+                    if (dividendo < 10 || dividendo > 99) continue;
+                } else if (digits === 2) {
+                    divisor = randomInt(11, 99);
+                    cociente = randomInt(3, 45);
+                    residuo = esExacta ? 0 : randomInt(1, Math.min(divisor - 1, 25));
+                    dividendo = divisor * cociente + residuo;
+                    if (dividendo < 100 || dividendo > 9999) continue;
+                } else {
+                    divisor = randomInt(100, 499);
+                    cociente = randomInt(2, 35);
+                    residuo = esExacta ? 0 : randomInt(1, Math.min(divisor - 1, 80));
+                    dividendo = divisor * cociente + residuo;
+                    if (dividendo < 1000 || dividendo > 99999) continue;
+                }
+
+                const key = `${dividendo}/${divisor}`;
+                if (!usados.has(key)) {
+                    usados.add(key);
+                    const tema = temasDivision[randomInt(0, temasDivision.length - 1)];
+                    lista.push({
+                        type: 'div',
+                        dividendo,
+                        divisor,
+                        cociente,
+                        residuo,
+                        digits,
+                        tema
+                    });
+                }
             }
+
+            return lista;
         }
 
-        // Inicia la práctica con la configuración elegida
+        /* ===========================
+           PANTALLA DE PRÁCTICA UNIFICADA
+           =========================== */
+
         function startPractice() {
-            const count  = parseInt(document.getElementById('num-exercises').value);
-            const digits = parseInt(document.getElementById('num-digits').value);
+            const count  = parseInt(document.getElementById('num-exercises').value, 10);
+            const digits = parseInt(document.getElementById('num-digits').value, 10);
             currentIndex = 0;
-            userAnswers  = new Array(count).fill("");
-            currentExercises = generarEjerciciosSinRepetir(count, digits);
+
+            if (currentMode === 'mult') {
+                currentExercises = generarMultiplicaciones(count, digits);
+                userAnswers = new Array(currentExercises.length).fill('');
+                document.getElementById('practice-mode-badge').textContent = `✖️ Multiplicaciones (${digits} ${digits === 1 ? 'cifra' : 'cifras'})`;
+            } else {
+                currentExercises = generarDivisiones(count, digits);
+                userAnswers = Array.from({ length: currentExercises.length }, () => ({ cociente: '', residuo: '' }));
+                document.getElementById('practice-mode-badge').textContent = `➗ Divisiones (${digits} ${digits === 1 ? 'cifra' : 'cifras'})`;
+            }
 
             document.getElementById('setup-screen').classList.add('hidden');
             document.getElementById('practice-screen').classList.remove('hidden');
             showExercise();
+            window.scrollTo(0, 0);
         }
 
-        // Renderiza el ejercicio actual
         function showExercise() {
-            const ex      = currentExercises[currentIndex];
-            const total   = currentExercises.length;
+            const ex = currentExercises[currentIndex];
+            const total = currentExercises.length;
             const container = document.getElementById('current-exercise-container');
 
             document.getElementById('progress-info').innerText = `Ejercicio ${currentIndex + 1} de ${total}`;
             document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
 
-            container.innerHTML = `
-                <div class="exercise-box">
-                    <div class="multiplication-vertical">
+            if (ex.type === 'mult') {
+                const ansVal = userAnswers[currentIndex];
+                const grupoTexto = ex.n2 === 1 ? ex.tema.grupo.slice(0, -1) : ex.tema.grupo;
+
+                container.innerHTML = `
+                    <div class="story-bubble">
+                        <span class="story-emoji">${ex.tema.emoji}</span>
+                        Tienes <b>${ex.n2} ${grupoTexto}</b> y en cada una hay
+                        <b>${ex.n1} ${ex.tema.item}</b>. ¿Cuántos ${ex.tema.item} tienes en total?
+                    </div>
+
+                    <div class="multiplication-vertical" aria-label="${ex.n1} por ${ex.n2}">
                         <div>${ex.n1}</div>
                         <div>× ${ex.n2}</div>
                         <div class="line"></div>
                     </div>
-                    <input type="number" id="user-input" value="${userAnswers[currentIndex]}"
-                           placeholder="?" oninput="saveAnswer(this.value)">
-                </div>
-            `;
 
-            // El botón ATRÁS solo se muestra a partir del ejercicio 2
+                    <div class="answer-cards">
+                        <div class="answer-card">
+                            <label for="user-input">🎯 Escribe aquí tu resultado:</label>
+                            <input type="number" inputmode="numeric" id="user-input"
+                                   value="${ansVal}" placeholder="?"
+                                   oninput="saveMultAnswer(this.value)">
+                        </div>
+                    </div>
+                `;
+            } else {
+                const ans = userAnswers[currentIndex];
+                const cocientePreview = ans.cociente !== '' ? ans.cociente : '?';
+                const residuoPreview  = ans.residuo !== '' ? `Sobra: ${ans.residuo}` : 'Residuo';
+
+                container.innerHTML = `
+                    <div class="story-bubble">
+                        <span class="story-emoji">${ex.tema.emoji}</span>
+                        Tienes <b>${ex.dividendo} ${ex.tema.objeto}</b> para repartir por igual entre
+                        <b>${ex.divisor} ${ex.tema.destino}</b>. ¿Cuántos le tocan a cada uno y cuántos sobran?
+                    </div>
+
+                    <div class="division-box-wrap">
+                        <div class="division-galera" aria-label="${ex.dividendo} dividido entre ${ex.divisor}">
+                            <div class="div-dividendo">${ex.dividendo}</div>
+                            <div class="div-divisor">${ex.divisor}</div>
+                            <div class="div-residuo-slot" id="galera-residuo-preview">${residuoPreview}</div>
+                            <div class="div-cociente-slot" id="galera-cociente-preview">${cocientePreview}</div>
+                        </div>
+                        <div class="division-inline-note">${ex.dividendo} ÷ ${ex.divisor}</div>
+                    </div>
+
+                    <div class="answer-cards">
+                        <div class="answer-card">
+                            <label for="div-cociente-input">🎯 Cociente (¿cuánto le toca a cada uno?)</label>
+                            <input type="number" inputmode="numeric" id="div-cociente-input"
+                                   value="${ans.cociente}" placeholder="?"
+                                   oninput="saveDivAnswer('cociente', this.value)">
+                        </div>
+
+                        <div class="answer-card residuo-card">
+                            <label for="div-residuo-input">🧺 Residuo (¿cuánto sobra? Pon 0 si es exacta)</label>
+                            <input type="number" inputmode="numeric" id="div-residuo-input"
+                                   value="${ans.residuo}" placeholder="0"
+                                   oninput="saveDivAnswer('residuo', this.value)">
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Botones de navegación
             const btnPrev = document.getElementById('btn-prev');
             if (currentIndex === 0) {
                 btnPrev.classList.add('hidden');
@@ -826,195 +1568,535 @@
                 document.getElementById('btn-next').classList.remove('hidden');
                 document.getElementById('btn-finish').classList.add('hidden');
             }
-
-            // Cerrar pista al cambiar de ejercicio
-            document.getElementById('hint-box').style.display = 'none';
         }
 
-        // Guarda la respuesta del ejercicio actual
-        function saveAnswer(val) { userAnswers[currentIndex] = val; }
+        function saveMultAnswer(val) {
+            userAnswers[currentIndex] = val;
+        }
 
-        // Navegación entre ejercicios
-        // SIGUIENTE: no avanza si el niño no ha escrito ninguna respuesta
+        function saveDivAnswer(field, val) {
+            userAnswers[currentIndex][field] = val;
+            if (field === 'cociente') {
+                const el = document.getElementById('galera-cociente-preview');
+                if (el) el.textContent = val.trim() !== '' ? val : '?';
+            } else {
+                const el = document.getElementById('galera-residuo-preview');
+                if (el) el.textContent = val.trim() !== '' ? `Sobra: ${val}` : 'Residuo';
+            }
+        }
+
+        function respuestaActualValida() {
+            if (currentMode === 'mult') {
+                const val = userAnswers[currentIndex].toString().trim();
+                return val !== '' && val !== 'NaN';
+            } else {
+                const coc = userAnswers[currentIndex].cociente.toString().trim();
+                return coc !== '' && coc !== 'NaN';
+            }
+        }
+
         function nextExercise() {
             if (currentIndex < currentExercises.length - 1) {
-                const respuesta = userAnswers[currentIndex].toString().trim();
-                if (respuesta === '' || respuesta === 'NaN') {
-                    mostrarAviso('¡Escribe tu respuesta antes de continuar! ✏️');
+                if (!respuestaActualValida()) {
+                    const msg = currentMode === 'mult'
+                        ? '¡Escribe tu respuesta antes de continuar! ✏️'
+                        : '¡Escribe primero el cociente antes de continuar! ✏️';
+                    mostrarAviso(msg);
                     return;
                 }
                 currentIndex++;
                 showExercise();
+                window.scrollTo(0, 0);
             }
         }
-        function prevExercise() { if (currentIndex > 0) { currentIndex--; showExercise(); } }
 
-        // Muestra un aviso amigable debajo del input sin usar alert()
-        function mostrarAviso(msg) {
-            let aviso = document.getElementById('aviso-siguiente');
-            if (!aviso) {
-                aviso = document.createElement('p');
-                aviso.id = 'aviso-siguiente';
-                aviso.style.cssText = 'color:#e17055;font-weight:700;margin-top:10px;font-size:1rem;';
-                document.getElementById('current-exercise-container').appendChild(aviso);
+        function prevExercise() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showExercise();
+                window.scrollTo(0, 0);
             }
-            aviso.textContent = msg;
-            clearTimeout(aviso._t);
-            aviso._t = setTimeout(() => { aviso.textContent = ''; }, 2500);
         }
 
         /* ===========================
-           MODAL DE PISTAS — EJERCICIOS
-           Abre el overlay con explicación vertical estándar
-           SIN revelar números ni resultado del ejercicio actual
+           PISTA INTERACTIVA PASO A PASO
+           (Para Multiplicación y División, sin revelar el resultado actual)
            =========================== */
 
-        function abrirModalPistasEjercicio() {
-            const ex = currentExercises[currentIndex];
-            const contenido = document.getElementById('modal-pistas-ejercicio-contenido');
-            const titulo    = document.getElementById('modal-ejercicio-titulo');
-
-            if (ex.digits === 1) {
-                titulo.textContent = '💡 ¿Cómo multiplicar de 1 cifra?';
-                contenido.innerHTML = `
-                    <div class="pista-item">
-                        <span class="pista-emoji">✖️</span>
-                        <span><b>Multiplicar</b> es sumar el mismo número varias veces.<br>
-                        Ejemplo: <b>2 × 3</b> significa sumar el 2 tres veces:</span>
-                    </div>
-                    <div style="text-align:center;">
-                        <div class="mult-vertical-ejemplo">
-                            <div>2</div>
-                            <div>× 3</div>
-                            <div class="mv-line"></div>
-                            <div class="mv-resultado">2+2+2 = 6</div>
-                        </div>
-                    </div>
-
-                    <div class="pista-item" style="margin-top:10px;">
-                        <span class="pista-emoji">🔄</span>
-                        <span><b>El orden no cambia el resultado:</b><br>
-                        <b>4 × 5</b> da lo mismo que <b>5 × 4</b>. ¡Elige el que te sea más fácil de recordar!</span>
-                    </div>
-
-                    <div class="pista-item">
-                        <span class="pista-emoji">💡</span>
-                        <span><b>Recuerda la tabla:</b> cuenta de cuánto en cuánto tienes que llegar.<br>
-                        La tabla del 3 va: 3, 6, 9, 12, 15... La del 4: 4, 8, 12, 16...</span>
-                    </div>
-                `;
+        function obtenerPasosMultiplicacion(digits) {
+            if (digits === 1) {
+                return [
+                    {
+                        titulo: '🍬 Paso 1: ¿Qué significa multiplicar?',
+                        cuerpo: `
+                            Multiplicar es <b>sumar el mismo número varias veces</b> de una forma mucho más rápida.
+                            <div class="example-box">
+                                Ejemplo: 3 bolsitas con 4 🍬 cada una (<b>4 × 3</b>):
+                                <div class="bags-grid">
+                                    <div class="visual-bag">🍬🍬🍬🍬<small>Bolsita 1</small></div>
+                                    <div class="visual-bag">🍬🍬🍬🍬<small>Bolsita 2</small></div>
+                                    <div class="visual-bag">🍬🍬🍬🍬<small>Bolsita 3</small></div>
+                                </div>
+                                <div style="margin-top:8px; color:var(--primary);">4 + 4 + 4 = 12</div>
+                            </div>
+                        `
+                    },
+                    {
+                        titulo: '🔄 Paso 2: ¡El truco mágico del orden!',
+                        cuerpo: `
+                            En la multiplicación, <b>el orden no cambia el resultado</b>. Puedes voltear los números si te resulta más fácil.
+                            <div class="example-box">
+                                <b>3 × 5 = 15</b> es exactamente igual que <b>5 × 3 = 15</b> ✅
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">💡 Si una tabla te parece difícil, ¡prueba pensando en la tabla del otro número!</p>
+                        `
+                    },
+                    {
+                        titulo: '🐸 Paso 3: Da saltitos en la tabla',
+                        cuerpo: `
+                            Puedes contar dando saltitos iguales con tus dedos o en tu cuaderno cuadriculado:
+                            <div class="example-box">
+                                Para <b>4 × 3</b>, damos 3 saltitos de 4:<br>
+                                <span style="color:var(--primary)">4 → 8 → 12</span> 🐸✨
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">Cada saltito que das es una vez más que sumas ese número.</p>
+                        `
+                    },
+                    {
+                        titulo: '🌟 Paso 4: Parte los difíciles en dos fáciles',
+                        cuerpo: `
+                            ¿Te tocó una multiplicación grande como <b>7 × 6</b>? ¡Divídela en dos más amigables!
+                            <div class="example-box">
+                                7 × 5 = 35<br>
+                                Y le sumamos un 7 más: 35 + 7 = <span style="color:var(--correct)">42 ✅</span>
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">✨ ¡Ahora usa tu cuaderno y aplica estos trucos en tu ejercicio!</p>
+                        `
+                    }
+                ];
             } else {
-                titulo.textContent = '💡 ¿Cómo multiplicar números grandes?';
-                contenido.innerHTML = `
-                    <p style="font-size:0.92rem;margin-bottom:12px;">
-                        Aquí tienes un ejemplo con <b>23 × 12</b>. Aplica los mismos pasos a tu ejercicio:
-                    </p>
-
-                    <div class="mult-paso">
-                        <b>Paso 1 — Multiplica por las unidades (2):</b><br>
-                        <div style="text-align:center;">
-                            <div class="mult-paso-num">
-                                <div>23</div>
-                                <div>×&nbsp;2</div>
-                                <div class="mv-sub-line"></div>
-                                <div style="color:var(--primary)">46</div>
+                return [
+                    {
+                        titulo: '📓 Paso 1: Acomoda bien los números',
+                        cuerpo: `
+                            En tu hoja cuadriculada, escribe un número en cada cuadrito, bien alineados por la derecha (unidades debajo de unidades).
+                            <div class="example-box">
+                                Veamos un ejemplo con <b>23 × 12</b>:
+                                <div class="mult-paso-num">
+                                    <div>23</div>
+                                    <div>× 12</div>
+                                    <div class="mv-sub-line"></div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="mult-paso">
-                        <b>Paso 2 — Escribe un 0 al final de la nueva fila</b> (es el "espacio mágico" de las decenas).
-                    </div>
-
-                    <div class="mult-paso">
-                        <b>Paso 3 — Multiplica por las decenas (1):</b><br>
-                        <div style="text-align:center;">
-                            <div class="mult-paso-num">
-                                <div>23</div>
-                                <div>×&nbsp;1</div>
-                                <div class="mv-sub-line"></div>
-                                <div style="color:var(--primary)">23 → escribes 230</div>
+                            <p style="margin-top:8px;margin-bottom:0;">Siempre empezamos multiplicando por el número de abajo que está más a la <b>derecha</b> (las unidades).</p>
+                        `
+                    },
+                    {
+                        titulo: '1️⃣ Paso 2: Multiplica por las unidades',
+                        cuerpo: `
+                            En nuestro ejemplo <b>23 × 12</b>, multiplicamos primero todo el <b>23</b> por el <b>2</b> (empezando por la derecha):
+                            <div class="example-box">
+                                2 × 3 = 6<br>
+                                2 × 2 = 4<br>
+                                <span style="color:var(--primary)">Primera fila: <b>46</b></span>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="mult-paso">
-                        <b>Paso 4 — Suma los dos resultados:</b><br>
-                        <div style="text-align:center;">
-                            <div class="mult-paso-num">
-                                <div>46</div>
-                                <div>+ 230</div>
-                                <div class="mv-sub-line"></div>
-                                <div style="color:var(--correct)">276 ✅</div>
+                            <p style="margin-top:10px;margin-bottom:0;">💡 Si una multiplicación da 10 o más, escribes la unidad y <b>llevas</b> la decena para sumarla en la siguiente columna.</p>
+                        `
+                    },
+                    {
+                        titulo: '✨ Paso 3: El "espacio mágico" del cero',
+                        cuerpo: `
+                            Ahora vamos con la siguiente cifra de abajo (el <b>1</b> de las decenas). Antes de empezar, deja un <b>0</b> (o un espacio vacío) a la derecha de la nueva fila:
+                            <div class="example-box">
+                                1 × 23 = 23 → con el cero mágico queda: <b style="color:var(--primary)">230</b>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="pista-item">
-                        <span class="pista-emoji">💡</span>
-                        <span>¡Ahora aplica exactamente esos 4 pasos a tu propio ejercicio!</span>
-                    </div>
-                `;
+                            <p style="margin-top:10px;margin-bottom:0;">Si tu número tiene 3 o 4 cifras, en cada fila nueva agregas un cero mágico más a la derecha (00, 000).</p>
+                        `
+                    },
+                    {
+                        titulo: '➕ Paso 4: ¡Suma todas las filas!',
+                        cuerpo: `
+                            Por último, trazas una línea en tu cuaderno y sumas con calma las filas que obtuviste, de derecha a izquierda:
+                            <div class="example-box">
+                                <div class="mult-paso-num">
+                                    <div>46</div>
+                                    <div>+ 230</div>
+                                    <div class="mv-sub-line"></div>
+                                    <div style="color:var(--correct)">276 ✅</div>
+                                </div>
+                            </div>
+                            <p style="margin-top:8px;margin-bottom:0;">🌟 ¡Listo! Ahora aplica estos mismos 4 pasos en tu ejercicio.</p>
+                        `
+                    }
+                ];
             }
+        }
 
-            document.getElementById('modal-pistas-ejercicio-overlay').classList.add('visible');
+        function obtenerPasosDivision(digits) {
+            if (digits === 1) {
+                return [
+                    {
+                        titulo: '🍬 Paso 1: ¿Qué significa dividir?',
+                        cuerpo: `
+                            Dividir es <b>repartir en partes iguales</b> para que todos reciban lo mismo.
+                            <div class="example-box">
+                                Ejemplo: 12 🍬 repartidos en 3 bolsitas = <b>4 dulces en cada una</b>
+                                <div class="bags-grid">
+                                    <div class="visual-bag">🍬🍬🍬🍬<small>Bolsita 1</small></div>
+                                    <div class="visual-bag">🍬🍬🍬🍬<small>Bolsita 2</small></div>
+                                    <div class="visual-bag">🍬🍬🍬🍬<small>Bolsita 3</small></div>
+                                </div>
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">Ahora mira las primeras cifras de tu número grande: toma las suficientes para que sea <b>igual o mayor</b> que el divisor.</p>
+                        `
+                    },
+                    {
+                        titulo: '🔍 Paso 2: ¿Cuántas veces cabe?',
+                        cuerpo: `
+                            Imagina que hacemos el ejemplo <b>75 ÷ 4</b>.<br>
+                            Primero miramos el <b>7</b> (porque 7 es más grande que 4).<br>
+                            Nos preguntamos: <b>¿Qué número en la tabla del 4 se acerca a 7 sin pasarse?</b>
+                            <div class="example-box">
+                                4 × 1 = 4 ✅ (no se pasa)<br>
+                                4 × 2 = 8 ❌ (¡se pasa de 7!)<br>
+                                <span style="color:var(--primary)">Entonces escribimos <b>1</b> en el cociente.</span>
+                            </div>
+                        `
+                    },
+                    {
+                        titulo: '➖ Paso 3: Multiplica y resta',
+                        cuerpo: `
+                            Ahora multiplicamos ese <b>1</b> por el divisor (<b>4</b>) y se lo restamos al <b>7</b>:
+                            <div class="example-box">
+                                1 × 4 = 4<br>
+                                7 − 4 = <span style="color:var(--correct)">3</span> (es lo que sobra por ahora)
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">💡 <b>Tip:</b> Lo que sobra siempre debe ser más pequeño que el divisor.</p>
+                        `
+                    },
+                    {
+                        titulo: '⬇️ Paso 4: Baja la siguiente cifra ¡y repite!',
+                        cuerpo: `
+                            Bajamos el <b>5</b> al lado del <b>3</b> que nos sobró y formamos <b>35</b>.<br>
+                            Repetimos el juego: ¿qué número en la tabla del 4 se acerca a 35 sin pasarse?
+                            <div class="example-box">
+                                4 × 8 = 32 ✅ → Escribimos <b>8</b> en el cociente (ya tenemos <b>18</b>).<br>
+                                35 − 32 = <span style="color:#d35400">3</span> (residuo final).
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">✨ <b>Comprobación mágica:</b> 4 × 18 + 3 = 75. ¡Así sabes si quedó perfecta!</p>
+                        `
+                    }
+                ];
+            } else if (digits === 2) {
+                return [
+                    {
+                        titulo: '🎯 Paso 1: Elige las cifras',
+                        cuerpo: `
+                            Cuando divides entre <b>2 cifras</b> (como <b>84 ÷ 21</b> o <b>452 ÷ 12</b>), toma las primeras 2 cifras del dividendo.<br>
+                            Si ese número es más pequeño que el divisor, ¡toma 3 cifras!
+                            <div class="example-box">
+                                Ejemplo: en <b>452 ÷ 12</b>, tomamos <b>45</b> porque 45 es mayor que 12. ✅
+                            </div>
+                        `
+                    },
+                    {
+                        titulo: '🙈 Paso 2: ¡Truco mágico de tapar números!',
+                        cuerpo: `
+                            ¿Te parece grande la tabla del 21 o del 12? ¡Usa este supertruco!
+                            <div class="truco-tapar-box">
+                                <b>Ejemplo con 84 ÷ 21:</b><br>
+                                Tapa el último número de cada lado con tu dedito:<br>
+                                <span class="num-visible">8</span><span class="num-tapado">4</span> ÷
+                                <span class="num-visible">2</span><span class="num-tapado">1</span><br><br>
+                                Ahora solo piensa en lo fácil: <b>¿cuántas veces cabe 2 en 8?</b> ¡Cabe <b>4</b> veces!<br>
+                                Probamos: <b>21 × 4 = 84</b>. ¡Exacto! 🎉
+                            </div>
+                        `
+                    },
+                    {
+                        titulo: '➖ Paso 3: Multiplica y resta',
+                        cuerpo: `
+                            Cuando encuentres el número que cabe sin pasarse, multiplícalo por todo el divisor y réstalo.<br>
+                            En nuestro ejemplo <b>452 ÷ 12</b> (con el <b>45</b>):
+                            <div class="example-box">
+                                12 × 3 = 36 ✅ (12 × 4 = 48, se pasa)<br>
+                                45 − 36 = <span style="color:var(--correct)">9</span>
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">Si el resultado de multiplicar se pasa, ¡no pasa nada! Solo prueba con 1 número menos.</p>
+                        `
+                    },
+                    {
+                        titulo: '⬇️ Paso 4: Baja la siguiente cifra y comprueba',
+                        cuerpo: `
+                            Bajamos el <b>2</b> al lado del <b>9</b> y formamos <b>92</b>.<br>
+                            Usamos el truco de tapar: <b>9 ÷ 1</b>, probamos y vemos que <b>12 × 7 = 84</b>.
+                            <div class="example-box">
+                                92 − 84 = <span style="color:#d35400">8</span> (residuo)<br>
+                                Cociente: <b style="color:var(--primary)">37</b> | Residuo: <b style="color:#d35400">8</b>
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">✨ <b>Comprobación:</b> 12 × 37 + 8 = 452. ¡Listo para tu ejercicio!</p>
+                        `
+                    }
+                ];
+            } else {
+                return [
+                    {
+                        titulo: '⭐ Paso 1: Elige las cifras (Nivel Estrella)',
+                        cuerpo: `
+                            Al dividir entre <b>3 cifras</b> (como <b>2540 ÷ 120</b>), toma las primeras <b>3 cifras</b> del dividendo.<br>
+                            Si ese número es menor que el divisor, toma <b>4 cifras</b>.
+                            <div class="example-box">
+                                Ejemplo: en <b>2540 ÷ 120</b>, tomamos <b>254</b> porque 254 es mayor que 120. ✅
+                            </div>
+                        `
+                    },
+                    {
+                        titulo: '🙈 Paso 2: Truco de tapar los 2 últimos números',
+                        cuerpo: `
+                            ¡Igual que con 2 cifras, pero ahora tapas los <b>2 últimos números</b> de cada lado!
+                            <div class="truco-tapar-box">
+                                <b>Ejemplo con 254 ÷ 120:</b><br>
+                                Tapa las 2 últimas cifras:<br>
+                                <span class="num-visible">2</span><span class="num-tapado">54</span> ÷
+                                <span class="num-visible">1</span><span class="num-tapado">20</span><br><br>
+                                Piensa: <b>¿cuántas veces cabe 1 en 2?</b> ¡Cabe <b>2</b> veces!<br>
+                                Probamos: <b>120 × 2 = 240</b> ✅ (¡no se pasa de 254!).
+                            </div>
+                        `
+                    },
+                    {
+                        titulo: '➖ Paso 3: Multiplica y resta con calma',
+                        cuerpo: `
+                            Escribimos el <b>2</b> en el cociente y restamos:
+                            <div class="example-box">
+                                120 × 2 = 240<br>
+                                254 − 240 = <span style="color:var(--correct)">14</span>
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">💡 Recuerda: si al probar te pasas, simplemente baja 1 al número que probaste.</p>
+                        `
+                    },
+                    {
+                        titulo: '⬇️ Paso 4: Baja la última cifra y comprueba',
+                        cuerpo: `
+                            Bajamos el <b>0</b> al lado del <b>14</b> para formar <b>140</b>.<br>
+                            ¿Cuántas veces cabe 120 en 140? ¡Cabe <b>1</b> vez!
+                            <div class="example-box">
+                                120 × 1 = 120 → Cociente: <b style="color:var(--primary)">21</b><br>
+                                140 − 120 = <span style="color:#d35400">20</span> (residuo)
+                            </div>
+                            <p style="margin-top:10px;margin-bottom:0;">✨ <b>Comprobación:</b> 120 × 21 + 20 = 2540. ¡Vas a hacerlo genial!</p>
+                        `
+                    }
+                ];
+            }
+        }
+
+        function abrirPistaInteractiva() {
+            currentHintStep = 0;
+            const tituloEl = document.getElementById('modal-pista-titulo');
+            tituloEl.textContent = currentMode === 'mult'
+                ? '🎮 Los 4 pasos mágicos para multiplicar'
+                : '🎮 Los 4 pasos mágicos para dividir';
+            renderPasoPista();
+            document.getElementById('modal-pista-interactiva-overlay').classList.add('visible');
             document.body.style.overflow = 'hidden';
         }
 
-        function cerrarModalPistasEjercicio() {
-            document.getElementById('modal-pistas-ejercicio-overlay').classList.remove('visible');
+        function cerrarPistaInteractiva() {
+            document.getElementById('modal-pista-interactiva-overlay').classList.remove('visible');
             document.body.style.overflow = '';
         }
 
-        // Cerrar al tocar el fondo oscuro
-        document.getElementById('modal-pistas-ejercicio-overlay').addEventListener('click', function(e) {
-            if (e.target === this) cerrarModalPistasEjercicio();
-        });
+        function cambiarPasoPista(delta) {
+            const next = currentHintStep + delta;
+            if (next >= 0 && next <= 3) {
+                currentHintStep = next;
+                renderPasoPista();
+            }
+        }
 
-        // Evalúa todas las respuestas y muestra la pantalla de resultados
-        function checkResults() {
-            let correctCount = 0;
-            const detailsDiv = document.getElementById('results-detail');
-            detailsDiv.innerHTML = "";
+        function irAPasoPista(idx) {
+            currentHintStep = idx;
+            renderPasoPista();
+        }
 
-            currentExercises.forEach((ex, i) => {
-                const userVal  = userAnswers[i] === "" ? "Nada" : userAnswers[i];
-                const isCorrect = parseInt(userAnswers[i]) === ex.ans;
-                if (isCorrect) correctCount++;
+        function renderPasoPista() {
+            const ex = currentExercises[currentIndex];
+            const pasos = ex.type === 'mult'
+                ? obtenerPasosMultiplicacion(ex.digits)
+                : obtenerPasosDivision(ex.digits);
+            const pasoActual = pasos[currentHintStep];
 
-                const resItem = document.createElement('div');
-                resItem.className = `result-item ${isCorrect ? 'result-correct' : 'result-wrong'}`;
+            const dotsEl = document.getElementById('stepper-dots');
+            dotsEl.innerHTML = pasos.map((_, i) => {
+                const cls = i === currentHintStep ? 'active' : (i < currentHintStep ? 'done' : '');
+                return `<div class="step-dot ${cls}" onclick="irAPasoPista(${i})" title="Paso ${i + 1}">${i + 1}</div>`;
+            }).join('');
 
-                let expl = '';
-                if (ex.digits === 1) {
-                    const sumaEjemplo = Array.from({ length: ex.n2 }, () => ex.n1).join(' + ');
-                    expl = `Multiplicar <b>${ex.n1} × ${ex.n2}</b> es sumar <b>${ex.n1}</b> un total de <b>${ex.n2}</b> veces:<br>
-                            ${sumaEjemplo} = <b>${ex.ans}</b>`;
-                } else {
-                    const unidades = ex.n2 % 10;
-                    const decenas  = Math.floor(ex.n2 / 10);
-                    expl = `Para <b>${ex.n1} × ${ex.n2}</b>:<br>
-                            1. ${ex.n1} × ${unidades} (unidades) = ${ex.n1 * unidades}<br>
-                            2. Agrega un 0 al inicio de la segunda fila.<br>
-                            3. ${ex.n1} × ${decenas} (decenas) = ${ex.n1 * decenas} → escribes ${ex.n1 * decenas}0<br>
-                            4. Suma todo: <b>${ex.ans}</b> ✅`;
+            document.getElementById('step-content').innerHTML = `
+                <div class="step-card">
+                    <h4 class="step-title">${pasoActual.titulo}</h4>
+                    <div class="step-body">${pasoActual.cuerpo}</div>
+                </div>
+            `;
+
+            document.getElementById('step-counter').textContent = `Paso ${currentHintStep + 1} de ${pasos.length}`;
+            document.getElementById('btn-step-prev').disabled = (currentHintStep === 0);
+            document.getElementById('btn-step-next').disabled = (currentHintStep === pasos.length - 1);
+        }
+
+        /* ===========================
+           EXPLICACIONES Y CALIFICACIÓN FINAL
+           =========================== */
+
+        function generarExplicacionMultiplicacion(ex) {
+            if (ex.digits === 1) {
+                const sumaEjemplo = Array.from({ length: ex.n2 }, () => ex.n1).join(' + ');
+                return `Multiplicar <b>${ex.n1} × ${ex.n2}</b> es sumar <b>${ex.n1}</b> un total de <b>${ex.n2}</b> ${ex.n2 === 1 ? 'vez' : 'veces'}:<br>
+                        ${sumaEjemplo} = <b>${ex.ans}</b> ✅`;
+            }
+
+            const strN2 = String(ex.n2);
+            const pasos = [];
+            let pasoNum = 1;
+            for (let i = strN2.length - 1; i >= 0; i--) {
+                const dig = parseInt(strN2[i], 10);
+                const ceros = strN2.length - 1 - i;
+                const parcial = ex.n1 * dig;
+                const conCeros = parcial * Math.pow(10, ceros);
+                const sufijoCeros = ceros === 0
+                    ? ''
+                    : ` → agregando ${ceros} ${ceros === 1 ? 'cero mágico' : 'ceros mágicos'}: <b>${conCeros}</b>`;
+                pasos.push(`<b>Paso ${pasoNum}:</b> ${ex.n1} × ${dig} = ${parcial}${sufijoCeros}`);
+                pasoNum++;
+            }
+            pasos.push(`<b>Paso ${pasoNum}:</b> Sumamos todas las filas y obtenemos <b>${ex.ans}</b> ✅`);
+            return pasos.join('<br>');
+        }
+
+        function generarExplicacionDivision(ex) {
+            const strDiv = String(ex.dividendo);
+            const divisor = ex.divisor;
+            const pasosHtml = [];
+            let acumulado = 0;
+            let iniciado = false;
+            let pasoNum = 1;
+
+            for (let i = 0; i < strDiv.length; i++) {
+                const digito = parseInt(strDiv[i], 10);
+                acumulado = acumulado * 10 + digito;
+
+                if (!iniciado && acumulado < divisor && i < strDiv.length - 1) {
+                    continue;
                 }
 
-                resItem.innerHTML = `
-                    <strong>Ejercicio ${i + 1}: ${ex.n1} × ${ex.n2}</strong><br>
-                    Tú respondiste: <b>${userVal}</b> | Respuesta correcta: <b>${ex.ans}</b> ${isCorrect ? '✅' : '❌'}
-                    <div class="explanation"><b>¿Cómo se hace?</b> ${expl}</div>
-                `;
+                iniciado = true;
+                const c = Math.floor(acumulado / divisor);
+                const prod = c * divisor;
+                const resta = acumulado - prod;
+
+                if (pasoNum === 1) {
+                    pasosHtml.push(
+                        `<b>Paso ${pasoNum}:</b> Tomamos <b>${acumulado}</b>. ` +
+                        `El <b>${divisor}</b> cabe <b>${c}</b> ${c === 1 ? 'vez' : 'veces'} ` +
+                        `(${divisor} × ${c} = ${prod}). Restamos: ${acumulado} − ${prod} = <b>${resta}</b>.`
+                    );
+                } else {
+                    pasosHtml.push(
+                        `<b>Paso ${pasoNum}:</b> Bajamos el <b>${digito}</b> y formamos <b>${acumulado}</b>. ` +
+                        `El <b>${divisor}</b> cabe <b>${c}</b> ${c === 1 ? 'vez' : 'veces'} ` +
+                        `(${divisor} × ${c} = ${prod}). Restamos: ${acumulado} − ${prod} = <b>${resta}</b>.`
+                    );
+                }
+
+                acumulado = resta;
+                pasoNum++;
+            }
+
+            const compTexto = `${ex.divisor} × ${ex.cociente} + ${ex.residuo} = ${ex.dividendo}`;
+            return `
+                ${pasosHtml.join('<br>')}
+                <br>
+                <span class="comprobacion-badge">✨ Comprobación: ${compTexto} ✅</span>
+            `;
+        }
+
+        function checkResults() {
+            if (!respuestaActualValida()) {
+                const msg = currentMode === 'mult'
+                    ? '¡Escribe tu respuesta antes de ver tu resultado! ✏️'
+                    : '¡Escribe primero el cociente antes de ver tu resultado! ✏️';
+                mostrarAviso(msg);
+                return;
+            }
+
+            let correctCount = 0;
+            const total = currentExercises.length;
+            const detailsDiv = document.getElementById('results-detail');
+            detailsDiv.innerHTML = '';
+
+            document.getElementById('result-title').textContent = currentMode === 'mult'
+                ? '¡Práctica de Multiplicaciones Terminada! 🌈'
+                : '¡Práctica de Divisiones Terminada! 🌈';
+
+            currentExercises.forEach((ex, i) => {
+                const resItem = document.createElement('div');
+
+                if (ex.type === 'mult') {
+                    const rawVal = userAnswers[i].toString().trim();
+                    const userVal = rawVal === '' ? 'Nada' : rawVal;
+                    const isCorrect = parseInt(rawVal, 10) === ex.ans;
+                    if (isCorrect) correctCount++;
+
+                    resItem.className = `result-item ${isCorrect ? 'result-correct' : 'result-wrong'}`;
+                    const expl = generarExplicacionMultiplicacion(ex);
+
+                    resItem.innerHTML = `
+                        <strong>Ejercicio ${i + 1}: ${ex.n1} × ${ex.n2} ${ex.tema.emoji}</strong><br>
+                        Tú respondiste: <b>${userVal}</b> | Respuesta correcta: <b>${ex.ans}</b> ${isCorrect ? '✅' : '❌'}
+                        <div class="explanation"><b>¿Cómo se hace?</b><br>${expl}</div>
+                    `;
+                } else {
+                    const rawCoc = userAnswers[i].cociente.toString().trim();
+                    const rawRes = userAnswers[i].residuo.toString().trim();
+                    const userCocNum = rawCoc === '' ? NaN : parseInt(rawCoc, 10);
+                    const userResNum = rawRes === '' ? 0 : parseInt(rawRes, 10);
+
+                    const isCorrect = (userCocNum === ex.cociente) && (userResNum === ex.residuo);
+                    if (isCorrect) correctCount++;
+
+                    const userCocTxt = rawCoc === '' ? 'Nada' : userCocNum;
+                    const userResTxt = rawRes === '' ? '0' : userResNum;
+
+                    resItem.className = `result-item ${isCorrect ? 'result-correct' : 'result-wrong'}`;
+                    const expl = generarExplicacionDivision(ex);
+
+                    resItem.innerHTML = `
+                        <strong>Ejercicio ${i + 1}: ${ex.dividendo} ÷ ${ex.divisor} ${ex.tema.emoji}</strong><br>
+                        Tú respondiste: Cociente <b>${userCocTxt}</b>, Residuo <b>${userResTxt}</b><br>
+                        Respuesta correcta: Cociente <b>${ex.cociente}</b>, Residuo <b>${ex.residuo}</b> ${isCorrect ? '✅' : '❌'}
+                        <div class="explanation"><b>¿Cómo se hace?</b><br>${expl}</div>
+                    `;
+                }
+
                 detailsDiv.appendChild(resItem);
             });
 
+            // Mensaje de felicitación aleatorio y neutral
             const summary = document.getElementById('score-summary');
-            if (correctCount === currentExercises.length) {
-                summary.innerHTML = `<b style="color:var(--correct)">¡Perfectísimo! ¡Eres un campeón de las multiplicaciones! 🏆✨</b>`;
-            } else if (correctCount >= Math.ceil(currentExercises.length / 2)) {
-                summary.innerHTML = `¡Muy bien! Acertaste <b>${correctCount} de ${currentExercises.length}</b>. 😊<br>¡Lee abajo cómo mejorar los que fallaste!`;
+            if (correctCount === total) {
+                const msg = elegirAlAzar(mensajesPerfectos);
+                summary.innerHTML = `<b style="color:var(--correct)">${msg}</b>`;
+            } else if (correctCount >= Math.ceil(total / 2)) {
+                const msg = elegirAlAzar(mensajesIntermedios)
+                    .replace('{ok}', `<b>${correctCount}</b>`)
+                    .replace('{total}', `<b>${total}</b>`);
+                summary.innerHTML = msg;
             } else {
-                summary.innerHTML = `Acertaste <b>${correctCount} de ${currentExercises.length}</b>. <br>¡No te rindas! Lee abajo los trucos para aprender el secreto de cada uno. 💪`;
+                const msg = elegirAlAzar(mensajesAnimo)
+                    .replace('{ok}', `<b>${correctCount}</b>`)
+                    .replace('{total}', `<b>${total}</b>`);
+                summary.innerHTML = msg;
             }
 
             document.getElementById('practice-screen').classList.add('hidden');
@@ -1022,12 +2104,10 @@
             window.scrollTo(0, 0);
         }
 
-
         /* ===========================
            FUNCIONES DE LA TABLA 10×10
            =========================== */
 
-        // Abre la pantalla de la tabla
         function abrirTabla() {
             tablaYaCelebro = false;
             document.getElementById('setup-screen').classList.add('hidden');
@@ -1036,18 +2116,16 @@
             window.scrollTo(0, 0);
         }
 
-        // Cierra la tabla y vuelve al inicio
         function cerrarTabla() {
             document.getElementById('tabla-screen').classList.add('hidden');
             document.getElementById('setup-screen').classList.remove('hidden');
+            window.scrollTo(0, 0);
         }
 
-        // Construye la tabla 10×10 dinámicamente
         function construirTabla() {
             const tabla = document.getElementById('tabla-multiplicar');
             tabla.innerHTML = '';
 
-            // Fila de encabezados horizontales (1 al 10)
             const headRow = document.createElement('tr');
             const cornerTh = document.createElement('th');
             cornerTh.className = 'corner';
@@ -1061,16 +2139,13 @@
             }
             tabla.appendChild(headRow);
 
-            // Filas del 1 al 10 con encabezado vertical
             for (let row = 1; row <= 10; row++) {
                 const tr = document.createElement('tr');
 
-                // Encabezado de la fila (número vertical)
                 const thRow = document.createElement('th');
                 thRow.textContent = row;
                 tr.appendChild(thRow);
 
-                // Celdas de entrada de respuestas
                 for (let col = 1; col <= 10; col++) {
                     const td = document.createElement('td');
                     td.className = 'celda-vacia';
@@ -1078,8 +2153,9 @@
                     td.dataset.col = col;
 
                     const input = document.createElement('input');
-                    input.type  = 'number';
-                    input.min   = '1';
+                    input.type = 'number';
+                    input.inputMode = 'numeric';
+                    input.min = '1';
                     input.setAttribute('aria-label', `${row} × ${col}`);
                     input.addEventListener('input', function () {
                         evaluarCelda(td, input, row * col);
@@ -1095,13 +2171,12 @@
             actualizarMarcadorTabla();
         }
 
-        // Evalúa la celda al escribir: correcto, incorrecto o vacío
         function evaluarCelda(td, input, respuestaCorrecta) {
             const valor = input.value.trim();
 
             if (valor === '') {
                 td.className = 'celda-vacia';
-            } else if (parseInt(valor) === respuestaCorrecta) {
+            } else if (parseInt(valor, 10) === respuestaCorrecta) {
                 td.className = 'celda-correcta';
             } else {
                 td.className = 'celda-incorrecta';
@@ -1110,7 +2185,6 @@
             actualizarMarcadorTabla();
         }
 
-        // Actualiza el contador y barra de progreso; detecta tabla completa
         function actualizarMarcadorTabla() {
             const correctas = document.querySelectorAll('#tabla-multiplicar td.celda-correcta').length;
             const total = 100;
@@ -1118,66 +2192,68 @@
             document.getElementById('tabla-score-texto').textContent = `Casillas correctas: ${correctas} / ${total}`;
             document.getElementById('tabla-barra').style.width = `${(correctas / total) * 100}%`;
 
-            // Celebrar cuando se completan las 100 casillas correctamente (solo una vez)
             if (correctas === total && !tablaYaCelebro) {
                 tablaYaCelebro = true;
                 setTimeout(mostrarCelebracion, 400);
             }
         }
 
-        // Borra todas las respuestas de la tabla
         function resetTabla() {
-            if (confirm("¿Borrar todas las respuestas y empezar de nuevo?")) {
-                tablaYaCelebro = false;
-                document.querySelectorAll('#tabla-multiplicar td').forEach(td => {
-                    td.className = 'celda-vacia';
-                    const input = td.querySelector('input');
-                    if (input) input.value = '';
-                });
-                actualizarMarcadorTabla();
-            }
+            mostrarConfirm(
+                '🔄 ¿Borrar toda la tabla?',
+                '¿Quieres borrar todas tus respuestas y empezar la tabla de nuevo?',
+                () => {
+                    tablaYaCelebro = false;
+                    document.querySelectorAll('#tabla-multiplicar td').forEach(td => {
+                        td.className = 'celda-vacia';
+                        const input = td.querySelector('input');
+                        if (input) input.value = '';
+                    });
+                    actualizarMarcadorTabla();
+                }
+            );
+        }
+
+        function imprimirTabla() {
+            window.print();
         }
 
         /* ===========================
-           MODAL DE PISTAS (overlay)
+           MODALES (TABLA, ABOUT, CELEBRACIÓN)
            =========================== */
 
-        // Abre el modal de pistas
-        function abrirModalPistas() {
+        function abrirModalPistasTabla() {
             document.getElementById('modal-pistas-overlay').classList.add('visible');
-            document.body.style.overflow = 'hidden'; // bloquea scroll del fondo
+            document.body.style.overflow = 'hidden';
         }
 
-        // Cierra el modal de pistas
-        function cerrarModalPistas() {
+        function cerrarModalPistasTabla() {
             document.getElementById('modal-pistas-overlay').classList.remove('visible');
             document.body.style.overflow = '';
         }
 
-        // Cerrar modal al tocar el fondo oscuro (fuera del contenido)
-        document.getElementById('modal-pistas-overlay').addEventListener('click', function (e) {
-            if (e.target === this) cerrarModalPistas();
-        });
+        function abrirModalAbout() {
+            document.getElementById('about-overlay').classList.add('visible');
+            document.body.style.overflow = 'hidden';
+        }
 
-        /* ===========================
-           CELEBRACIÓN: tabla completa
-           =========================== */
+        function cerrarModalAbout() {
+            document.getElementById('about-overlay').classList.remove('visible');
+            document.body.style.overflow = '';
+        }
 
-        // Muestra el overlay de felicitación con confeti
         function mostrarCelebracion() {
-            const overlay = document.getElementById('celebracion-overlay');
-            overlay.classList.add('visible');
+            document.getElementById('cel-mensaje').textContent = elegirAlAzar(mensajesTablaCompleta);
+            document.getElementById('celebracion-overlay').classList.add('visible');
             generarConfeti();
             document.body.style.overflow = 'hidden';
         }
 
-        // Cierra la celebración
         function cerrarCelebracion() {
             document.getElementById('celebracion-overlay').classList.remove('visible');
             document.body.style.overflow = '';
         }
 
-        // Genera piezas de confeti con colores y posiciones aleatorias
         function generarConfeti() {
             const wrap = document.getElementById('confeti-wrap');
             wrap.innerHTML = '';
@@ -1185,25 +2261,67 @@
             for (let i = 0; i < 60; i++) {
                 const div = document.createElement('div');
                 div.className = 'confeti';
-                div.style.left     = Math.random() * 100 + 'vw';
-                div.style.top      = '-20px';
+                div.style.left = Math.random() * 100 + 'vw';
+                div.style.top = '-20px';
                 div.style.background = colores[Math.floor(Math.random() * colores.length)];
-                div.style.width    = (Math.random() * 8 + 6) + 'px';
-                div.style.height   = (Math.random() * 8 + 6) + 'px';
+                div.style.width = (Math.random() * 8 + 6) + 'px';
+                div.style.height = (Math.random() * 8 + 6) + 'px';
                 div.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
-                div.style.animationDelay   = (Math.random() * 0.8) + 's';
+                div.style.animationDelay = (Math.random() * 0.8) + 's';
                 wrap.appendChild(div);
             }
         }
 
         /* ===========================
-           IMPRESIÓN DE LA TABLA
+           EVENTOS DE CIERRE AL TOCAR EL FONDO
            =========================== */
+        document.getElementById('modal-pista-interactiva-overlay').addEventListener('click', function(e) {
+            if (e.target === this) cerrarPistaInteractiva();
+        });
+        document.getElementById('modal-pistas-overlay').addEventListener('click', function(e) {
+            if (e.target === this) cerrarModalPistasTabla();
+        });
+        document.getElementById('about-overlay').addEventListener('click', function(e) {
+            if (e.target === this) cerrarModalAbout();
+        });
+        document.getElementById('confirm-overlay').addEventListener('click', function(e) {
+            if (e.target === this) cerrarConfirm(false);
+        });
+        document.getElementById('celebracion-overlay').addEventListener('click', function(e) {
+            if (e.target === this) cerrarCelebracion();
+        });
 
-        // Imprime la tabla usando los estilos @media print definidos en CSS
-        function imprimirTabla() {
-            window.print();
-        }
+        /* ===========================
+           EXPOSICIÓN GLOBAL E INICIALIZACIÓN
+           =========================== */
+        Object.assign(window, {
+            selectMode,
+            startPractice,
+            backToSettings,
+            volverInicio,
+            saveMultAnswer,
+            saveDivAnswer,
+            nextExercise,
+            prevExercise,
+            abrirPistaInteractiva,
+            cerrarPistaInteractiva,
+            cambiarPasoPista,
+            irAPasoPista,
+            checkResults,
+            abrirTabla,
+            cerrarTabla,
+            resetTabla,
+            imprimirTabla,
+            abrirModalPistasTabla,
+            cerrarModalPistasTabla,
+            abrirModalAbout,
+            cerrarModalAbout,
+            cerrarConfirm,
+            cerrarCelebracion
+        });
+
+        // Inicializar el menú en modo multiplicaciones al cargar
+        selectMode('mult');
     </script>
 </body>
 </html>
